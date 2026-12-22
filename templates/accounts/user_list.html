@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Users{% endblock %}
+{% block breadcrumb %}Users{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Administration</p>
+    <h1 class="dms-page-title">Users</h1>
+    <p class="dms-page-subtitle">
+      Employee accounts, role assignments and department membership.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-people"></i>{{ total_count }} total</span>
+    <span class="dms-chip"><i class="bi bi-check-circle"></i>{{ active_count }} active</span>
+    {% if can_add %}
+      <a class="btn btn-primary" href="{% url 'accounts:user_create' %}">
+        <i class="bi bi-person-plus me-1" aria-hidden="true"></i>New user
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card dms-card">
+  <div class="card-header dms-card-header dms-toolbar">
+    <form method="get" class="dms-filter-form" role="search">
+      <div class="dms-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" value="{{ search_term }}" class="form-control"
+               placeholder="Search username, employee ID or name" aria-label="Search users">
+      </div>
+      <select name="status" class="form-select dms-filter-select" aria-label="Filter by status">
+        {% for value, label in status_choices %}
+          <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-outline-secondary" type="submit">Filter</button>
+      {% if search_term or status != "all" %}
+        <a class="btn btn-link" href="{% url 'accounts:user_list' %}">Clear</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Employee</th>
+          <th scope="col">Employee ID</th>
+          <th scope="col">Job title</th>
+          <th scope="col">Roles</th>
+          <th scope="col">Primary department</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for account in users %}
+          <tr>
+            <td>
+              <a class="dms-table-link" href="{% url 'accounts:user_detail' account.pk %}">
+                {{ account.get_full_name|default:account.username }}
+              </a>
+              <div class="dms-table-sub">{{ account.username }}{% if account.email %} · {{ account.email }}{% endif %}</div>
+            </td>
+            <td>{{ account.employee_id|default:"—" }}</td>
+            <td>{{ account.job_title|default:"—" }}</td>
+            <td>
+              {% for group in account.groups.all %}
+                <span class="dms-role">{{ group.name }}</span>
+              {% empty %}
+                <span class="text-secondary">No roles</span>
+              {% endfor %}
+            </td>
+            <td>{{ account.primary_department|default:"—" }}</td>
+            <td>
+              {% if account.is_active %}
+                <span class="dms-status is-active">Active</span>
+              {% else %}
+                <span class="dms-status is-inactive">Inactive</span>
+              {% endif %}
+              {% if account.is_superuser %}<span class="dms-badge dms-badge-warn">Superuser</span>{% endif %}
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:user_detail' account.pk %}">View</a>
+              {% if perms.accounts.change_user %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:user_update' account.pk %}">Edit</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="7">
+              <div class="dms-empty dms-empty-sm">
+                <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                <p class="dms-empty-title">No users found</p>
+                <p class="dms-empty-text">
+                  {% if search_term or status != "all" %}
+                    No account matches the current filters.
+                  {% else %}
+                    Create the first employee account.
+                  {% endif %}
+                </p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+    <div class="card-body py-3">{% include "partials/pagination.html" %}</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+
+{% block title %}{{ department.name }}{% endblock %}
+{% block breadcrumb %}Departments / {{ department.code }}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Department · {{ department.code }}</p>
+    <h1 class="dms-page-title">{{ department.name }}</h1>
+    <p class="dms-page-subtitle">
+      {{ department.description|default:"No description recorded for this department." }}
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    {% if department.is_active %}
+      <span class="dms-status is-active">Active</span>
+    {% else %}
+      <span class="dms-status is-inactive">Inactive</span>
+    {% endif %}
+    <span class="dms-chip"><i class="bi bi-people"></i>{{ department.employee_count }} employee{{ department.employee_count|pluralize }}</span>
+
+    {% if can_change %}
+      <a class="btn btn-outline-secondary" href="{% url 'departments:update' department.pk %}">
+        <i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit
+      </a>
+      <form method="post" action="{% url 'departments:toggle_active' department.pk %}"
+            onsubmit="return confirm('{% if department.is_active %}Deactivate this department? Its active memberships will be deactivated and kept in history.{% else %}Activate this department?{% endif %}');">
+        {% csrf_token %}
+        {% if department.is_active %}
+          <button type="submit" class="btn btn-outline-danger">Deactivate</button>
+        {% else %}
+          <button type="submit" class="btn btn-outline-success">Activate</button>
+        {% endif %}
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3 g-xl-4">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Team members</h2>
+          <p class="dms-card-subtitle">Active memberships in this department</p>
+        </div>
+      </div>
+
+      {% if membership_form %}
+        <div class="card-body border-bottom">
+          <form method="post" action="{% url 'departments:membership_add' department.pk %}"
+                class="dms-inline-form" novalidate>
+            {% csrf_token %}
+            <div class="dms-inline-field">
+              <label class="visually-hidden" for="{{ membership_form.user.id_for_label }}">Employee</label>
+              {{ membership_form.user }}
+              {% for error in membership_form.user.errors %}
+                <div class="dms-field-error">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="form-check dms-inline-check">
+              {{ membership_form.is_primary }}
+              <label class="form-check-label" for="{{ membership_form.is_primary.id_for_label }}">
+                Primary department
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-person-plus me-1" aria-hidden="true"></i>Add employee
+            </button>
+          </form>
+          {% for error in membership_form.non_field_errors %}
+            <div class="dms-field-error">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% elif not department.is_active %}
+        <div class="card-body border-bottom">
+          <p class="text-secondary mb-0">
+            This department is inactive. Reactivate it before adding employees.
+          </p>
+        </div>
+      {% endif %}
+
+      <div class="table-responsive">
+        <table class="table dms-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Employee</th>
+              <th scope="col">Primary</th>
+              <th scope="col">Joined</th>
+              {% if can_change_membership %}<th scope="col" class="text-end">Actions</th>{% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for membership in active_memberships %}
+              <tr>
+                <td>
+                  {% if perms.accounts.view_user %}
+                    <a class="dms-table-link" href="{% url 'accounts:user_detail' membership.user.pk %}">
+                      {{ membership.user.get_full_name|default:membership.user.username }}
+                    </a>
+                  {% else %}
+                    <span class="dms-table-link">
+                      {{ membership.user.get_full_name|default:membership.user.username }}
+                    </span>
+                  {% endif %}
+                  <div class="dms-table-sub">
+                    {{ membership.user.username }}
+                    {% if membership.user.employee_id %}· {{ membership.user.employee_id }}{% endif %}
+                    {% if not membership.user.is_active %}· account inactive{% endif %}
+                  </div>
+                </td>
+                <td>
+                  {% if membership.is_primary %}
+                    <span class="dms-badge dms-badge-primary">Primary</span>
+                  {% else %}
+                    <span class="text-secondary">—</span>
+                  {% endif %}
+                </td>
+                <td>{{ membership.joined_at|date:"d M Y" }}</td>
+                {% if can_change_membership %}
+                  <td class="text-end">
+                    <div class="dms-row-actions">
+                      {% if not membership.is_primary %}
+                        <form method="post" action="{% url 'departments:membership_primary' membership.pk %}">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-sm btn-outline-secondary">Make primary</button>
+                        </form>
+                      {% endif %}
+                      <form method="post" action="{% url 'departments:membership_deactivate' membership.pk %}"
+                            onsubmit="return confirm('Remove this employee from the department? The membership is deactivated and kept as history.');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+                      </form>
+                    </div>
+                  </td>
+                {% endif %}
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="{% if can_change_membership %}4{% else %}3{% endif %}">
+                  <div class="dms-empty dms-empty-sm">
+                    <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-people"></i></span>
+                    <p class="dms-empty-title">No employees assigned</p>
+                    <p class="dms-empty-text">Add an employee to this department using the form above.</p>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Department details</h2>
+          <p class="dms-card-subtitle">Reference information</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl">
+          <dt>Code</dt>
+          <dd><span class="dms-tag">{{ department.code }}</span></dd>
+          <dt>Status</dt>
+          <dd>
+            {% if department.is_active %}
+              <span class="dms-status is-active">Active</span>
+            {% else %}
+              <span class="dms-status is-inactive">Inactive</span>
+            {% endif %}
+          </dd>
+          <dt>Active employees</dt>
+          <dd>{{ department.employee_count }}</dd>
+          <dt>Created</dt>
+          <dd>{{ department.created_at|date:"d M Y, H:i" }}</dd>
+          <dt>Last updated</dt>
+          <dd>{{ department.updated_at|date:"d M Y, H:i" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card dms-card mt-3 mt-xl-4">
+  <div class="card-header dms-card-header">
+    <div>
+      <h2 class="dms-card-title">Membership history</h2>
+      <p class="dms-card-subtitle">Previous memberships are retained, never deleted</p>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Employee</th>
+          <th scope="col">Joined</th>
+          <th scope="col">State</th>
+          {% if can_change_membership %}<th scope="col" class="text-end">Actions</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for membership in membership_history %}
+          <tr>
+            <td>
+              {% if perms.accounts.view_user %}
+                <a class="dms-table-link" href="{% url 'accounts:user_detail' membership.user.pk %}">
+                  {{ membership.user.get_full_name|default:membership.user.username }}
+                </a>
+              {% else %}
+                <span class="dms-table-link">
+                  {{ membership.user.get_full_name|default:membership.user.username }}
+                </span>
+              {% endif %}
+              <div class="dms-table-sub">
+                {{ membership.user.username }}
+                {% if membership.user.employee_id %}· {{ membership.user.employee_id }}{% endif %}
+              </div>
+            </td>
+            <td>{{ membership.joined_at|date:"d M Y" }}</td>
+            <td><span class="dms-status is-inactive">Left department</span></td>
+            {% if can_change_membership %}
+              <td class="text-end">
+                {% if department.is_active and membership.user.is_active %}
+                  <form method="post" action="{% url 'departments:membership_reactivate' membership.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Reactivate</button>
+                  </form>
+                {% else %}
+                  <span class="text-secondary dms-table-sub">
+                    {% if not department.is_active %}Department inactive{% else %}Account inactive{% endif %}
+                  </span>
+                {% endif %}
+              </td>
+            {% endif %}
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="{% if can_change_membership %}4{% else %}3{% endif %}">
+              <div class="dms-empty dms-empty-sm">
+                <p class="dms-empty-text mb-0">No previous memberships recorded.</p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

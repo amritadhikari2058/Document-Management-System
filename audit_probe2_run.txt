@@ -1,0 +1,69 @@
+﻿.\.venv\Scripts\python.exe : Using existing test database for alias 'default' ('test_dms_dev')...
+At line:1 char:69
++ ... \opencode"; .\.venv\Scripts\python.exe manage.py test t63_release_vie ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using existing ...st_dms_dev')...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+test_release_view_success_path_raises_name_error 
+(t63_release_view_probe.ReleaseViewSuccessPathProbe.test_release_view_success_path_raises_name_error) ... [2026-12-20 
+10:26:56,423] ERROR django.request: Internal Server Error: /documents/1224/revisions/2263/release/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 715, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 738, in post
+    form = ReleaseRevisionForm(request.POST)
+           ^^^^^^^^^^^^^^^^^^^
+NameError: name 'ReleaseRevisionForm' is not defined. Did you mean: 'ReleaseRevisionView'?
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 12.118s
+
+OK
+Preserving test database for alias 'default' ('test_dms_dev')...
+
+Found 1 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: dashboard, messages, staticfiles
+  Apply all migrations: accounts, admin, auth, contenttypes, departments, documents, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  No migrations to apply.
+System check identified no issues (0 silenced).
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+
+[PROBE-D] raised=NameError("name 'ReleaseRevisionForm' is not defined") status='n/a' release_rows=0 pointer=None
+[PROBE-D2] success-message expression -> AttributeError("'DocumentRevision' object has no attribute 'previous_effective_revision'")

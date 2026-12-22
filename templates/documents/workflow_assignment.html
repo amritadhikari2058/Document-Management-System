@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} · {{ document.document_number }}{% endblock %}
+{% block breadcrumb %}Document Registry / {{ document.document_number }} / {{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Workflow management · {{ task_type_label }}</p>
+    <h1 class="dms-page-title">{{ page_title }}</h1>
+    <p class="dms-page-subtitle">
+      Revision {{ revision.revision_label }} · revision status {{ revision.get_status_display }} · current cycle {{ revision.current_workflow_cycle }}
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-hourglass"></i>Cycle {{ revision.current_workflow_cycle }}</span>
+    <a class="btn btn-outline-secondary" href="{% url 'documents:detail' document.pk %}">Back to document</a>
+  </div>
+</div>
+
+{% if error %}
+  <div class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{{ error }}
+  </div>
+{% endif %}
+
+<div class="row">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">{{ document.document_number }} — {{ document.title }}</h2>
+          <p class="dms-card-subtitle">
+            {% if is_reassignment %}
+              Supersede the active assignment and create a new task for the same cycle. The previous assignment stays in history.
+            {% else %}
+              Create a workflow task for revision {{ revision.revision_label }} (cycle {{ revision.current_workflow_cycle }}).
+            {% endif %}
+          </p>
+        </div>
+      </div>
+      <div class="card-body">
+        {% if task %}
+          <dl class="dms-dl dms-dl-tight mb-3">
+            <dt>Current task</dt>
+            <dd>
+              {{ task.get_task_type_display }} ·
+              {{ task.assigned_to.get_full_name|default:task.assigned_to.username }} ·
+              {{ task.get_status_display }} · cycle {{ task.cycle_sequence }}
+            </dd>
+            <dt>Assigned by</dt>
+            <dd>{{ task.assigning_user.get_full_name|default:task.assigning_user.username }} at {{ task.assigned_at|date:"d M Y, H:i" }}</dd>
+            {% if task.assignment_reason %}
+              <dt>Assignment reason</dt>
+              <dd>{{ task.assignment_reason }}</dd>
+            {% endif %}
+          </dl>
+        {% endif %}
+
+        {% if not error %}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">
+              {% for item in form.non_field_errors %}<div>{{ item }}</div>{% endfor %}
+            </div>
+          {% endif %}
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+                </label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                {% for item in field.errors %}<div class="dms-field-error">{{ item }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+            <div class="dms-form-actions">
+              <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+              <a class="btn btn-outline-secondary" href="{% url 'documents:detail' document.pk %}">Cancel</a>
+            </div>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Assignment rules</h2>
+          <p class="dms-card-subtitle">Separation of duties and eligibility</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="dms-form-hint mt-0">
+          <i class="bi bi-person-check me-1" aria-hidden="true"></i>
+          Only active holders of the required workflow role who are not the document author can be assigned.
+        </p>
+        <p class="dms-form-hint">
+          <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>
+          The reviewer and approver of one cycle must be different people.
+        </p>
+        <p class="dms-form-hint mb-0">
+          <i class="bi bi-clock-history me-1" aria-hidden="true"></i>
+          Reassignment never edits the previous task; it is marked superseded and retained in history.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

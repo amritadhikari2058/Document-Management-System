@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Roles &amp; Permissions{% endblock %}
+{% block breadcrumb %}Administration / Roles &amp; Permissions{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Administration</p>
+    <h1 class="dms-page-title">Roles &amp; Permissions</h1>
+    <p class="dms-page-subtitle">
+      Roles are standard Django groups. Permissions are granted to roles, and
+      users receive roles. Document review and approval tasks are assigned
+      separately and are never implied by a role.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-shield-check"></i>{{ roles|length }} role{{ roles|length|pluralize }}</span>
+    {% if can_open_admin %}
+      <a class="btn btn-outline-secondary" href="{% url 'admin:auth_group_changelist' %}">
+        <i class="bi bi-sliders me-1" aria-hidden="true"></i>Manage in Django admin
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-3 g-xl-4">
+  {% for row in role_rows %}
+    <div class="col-xl-6">
+      <div class="card dms-card h-100">
+        <div class="card-header dms-card-header">
+          <div>
+            <h2 class="dms-card-title">{{ row.group.name }}</h2>
+            <p class="dms-card-subtitle">
+              {{ row.member_count }} member{{ row.member_count|pluralize }}
+              {% if row.is_protected %}· superuser-only assignment{% endif %}
+            </p>
+          </div>
+          <span class="dms-chip">
+            <i class="bi bi-key"></i>{{ row.group.permissions.count }} permission{{ row.group.permissions.count|pluralize }}
+          </span>
+        </div>
+        <div class="card-body">
+          {% if row.is_protected %}
+            <p class="dms-form-hint mt-0 mb-3">
+              <i class="bi bi-lock" aria-hidden="true"></i>
+              Only Django superusers can assign or remove this role.
+            </p>
+          {% endif %}
+          {% if row.permissions %}
+            <dl class="dms-dl dms-dl-tight">
+              {% for entry in row.permissions %}
+                <dt>{{ entry.app_label|title }}</dt>
+                <dd class="dms-permission-list">
+                  {% for codename in entry.codenames %}
+                    <span class="dms-tag">{{ codename }}</span>
+                  {% endfor %}
+                </dd>
+              {% endfor %}
+            </dl>
+          {% else %}
+            <p class="text-secondary mb-0">No permissions granted to this role yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="card dms-card">
+        <div class="card-body">
+          <div class="dms-empty">
+            <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+            <p class="dms-empty-title">No roles provisioned</p>
+            <p class="dms-empty-text">
+              Run <code>manage.py provision_roles</code> to create the standard role groups.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<p class="dms-form-hint mt-3">
+  <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+  Role assignment is not a workflow assignment. Approval and review decisions
+  additionally require the specific task assigned on the document.
+  {% if protected_role_name %}
+    The {{ protected_role_name }} role can only be assigned or removed by a
+    Django superuser.
+  {% endif %}
+</p>
+{% endblock %}

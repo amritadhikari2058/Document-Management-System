@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Document Registry{% endblock %}
+{% block breadcrumb %}Document Registry{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Quality documents</p>
+    <h1 class="dms-page-title">Document Registry</h1>
+    <p class="dms-page-subtitle">
+      Controlled documents, their current revision and the complete revision
+      history.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-collection"></i>{{ total_count }} total</span>
+    <span class="dms-chip"><i class="bi bi-check-circle"></i>{{ active_count }} active</span>
+    {% if can_manage_categories %}
+      <a class="btn btn-outline-secondary" href="{% url 'documents:category_list' %}">
+        <i class="bi bi-tags me-1" aria-hidden="true"></i>Categories
+      </a>
+    {% endif %}
+    {% if can_create %}
+      <a class="btn btn-primary" href="{% url 'documents:create' %}">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Register document
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card dms-card">
+  <div class="card-header dms-card-header dms-toolbar">
+    <form method="get" class="dms-filter-form" role="search">
+      <div class="dms-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" value="{{ search_term }}" class="form-control"
+               placeholder="Search document number or title" aria-label="Search documents">
+      </div>
+      <select name="category" class="form-select dms-filter-select" aria-label="Filter by category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+          <option value="{{ category.pk }}"{% if category_id == category.pk|stringformat:"s" %} selected{% endif %}>{{ category.name }}</option>
+        {% endfor %}
+      </select>
+      <select name="department" class="form-select dms-filter-select" aria-label="Filter by department">
+        <option value="">All departments</option>
+        {% for department in filter_departments %}
+          <option value="{{ department.pk }}"{% if department_id == department.pk|stringformat:"s" %} selected{% endif %}>{{ department.name }}</option>
+        {% endfor %}
+      </select>
+      <select name="status" class="form-select dms-filter-select" aria-label="Filter by status">
+        {% for value, label in status_choices %}
+          <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-outline-secondary" type="submit">Filter</button>
+      {% if search_term or category_id or department_id or status != "all" %}
+        <a class="btn btn-link" href="{% url 'documents:list' %}">Clear</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Document</th>
+          <th scope="col">Category</th>
+          <th scope="col">Department</th>
+          <th scope="col">Owner</th>
+          <th scope="col" class="text-end">Revisions</th>
+          <th scope="col">Updated</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for document in documents %}
+          <tr>
+            <td>
+              <a class="dms-table-link" href="{{ document.get_absolute_url }}">{{ document.document_number }}</a>
+              <div class="dms-table-sub">{{ document.title }}</div>
+              {% if document.current_effective_revision_id %}
+                <span class="dms-chip dms-chip-secondary">Effective rev: {{ document.current_effective_revision.revision_label }}</span>
+              {% else %}
+                <span class="dms-form-hint">No effective revision</span>
+              {% endif %}
+            </td>
+            <td><span class="dms-tag">{{ document.category.name }}</span></td>
+            <td>{{ document.department.name }}</td>
+            <td>{{ document.owner.get_full_name|default:document.owner.username }}</td>
+            <td class="text-end dms-numeric">{{ document.revision_count }}</td>
+            <td>{{ document.updated_at|date:"d M Y" }}<div class="dms-table-sub">{{ document.updated_at|date:"H:i" }}</div></td>
+            <td>
+              {% if document.is_active %}
+                <span class="dms-status is-active">Active</span>
+              {% else %}
+                <span class="dms-status is-inactive">Inactive</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="{{ document.get_absolute_url }}">View</a>
+              {% if can_manage or document.owner_id == user.id %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'documents:update' document.pk %}">Edit</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="8">
+              <div class="dms-empty dms-empty-sm">
+                <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
+                <p class="dms-empty-title">No documents found</p>
+                <p class="dms-empty-text">
+                  {% if search_term or category_id or department_id or status != "all" %}
+                    No document matches the current filters.
+                  {% elif can_create %}
+                    Register the first controlled document for your department.
+                  {% else %}
+                    Documents from your departments will appear here.
+                  {% endif %}
+                </p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+    <div class="card-body py-3">{% include "partials/pagination.html" %}</div>
+  {% endif %}
+</div>
+{% endblock %}

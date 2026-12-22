@@ -1,0 +1,97 @@
+{% with app=request.resolver_match.app_name %}
+<div class="dms-brand">
+  <a class="dms-brand-link" href="{% url 'dashboard:index' %}">
+    <span class="dms-brand-mark" aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>
+    <span class="dms-brand-text">
+      <span class="dms-brand-name">PharmaDMS</span>
+      <span class="dms-brand-sub">Document Control</span>
+    </span>
+  </a>
+</div>
+
+<nav class="dms-nav" aria-label="Main navigation">
+  <p class="dms-nav-label">Workspace</p>
+
+  <a class="dms-nav-link{% if app == 'dashboard' %} active{% endif %}"
+     href="{% url 'dashboard:index' %}"
+     {% if app == 'dashboard' %}aria-current="page"{% endif %}>
+    <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+    <span>Dashboard</span>
+  </a>
+
+  <p class="dms-nav-label">Quality documents</p>
+
+  <a class="dms-nav-link{% if app == 'documents' and not request.resolver_match.url_name|slice:':9' == 'category_' %} active{% endif %}"
+     href="{% url 'documents:list' %}"
+     {% if app == 'documents' and not request.resolver_match.url_name|slice:':9' == 'category_' %}aria-current="page"{% endif %}>
+    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+    <span>Document Registry</span>
+  </a>
+
+  <a class="dms-nav-link{% if app == 'documents' and request.resolver_match.url_name == 'review_task_list' %} active{% endif %}"
+     href="{% url 'documents:review_task_list' %}"
+     {% if app == 'documents' and request.resolver_match.url_name == 'review_task_list' %}aria-current="page"{% endif %}>
+    <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+    <span>Review tasks</span>
+  </a>
+
+  <a class="dms-nav-link{% if app == 'documents' and request.resolver_match.url_name == 'approval_task_list' %} active{% endif %}"
+     href="{% url 'documents:approval_task_list' %}"
+     {% if app == 'documents' and request.resolver_match.url_name == 'approval_task_list' %}aria-current="page"{% endif %}>
+    <i class="bi bi-patch-check" aria-hidden="true"></i>
+    <span>Approval tasks</span>
+  </a>
+
+  {% if perms.accounts.view_user or perms.departments.view_department or perms.auth.view_group or perms.documents.change_documentcategory or user.is_staff %}
+    <p class="dms-nav-label">Administration</p>
+
+    {% if perms.documents.change_documentcategory %}
+      <a class="dms-nav-link{% if app == 'documents' and request.resolver_match.url_name|slice:':9' == 'category_' %} active{% endif %}"
+         href="{% url 'documents:category_list' %}"
+         {% if app == 'documents' and request.resolver_match.url_name|slice:':9' == 'category_' %}aria-current="page"{% endif %}>
+        <i class="bi bi-tags" aria-hidden="true"></i>
+        <span>Document categories</span>
+      </a>
+    {% endif %}
+
+    {% if perms.accounts.view_user %}
+      <a class="dms-nav-link{% if app == 'accounts' and request.resolver_match.url_name != 'role_list' %} active{% endif %}"
+         href="{% url 'accounts:user_list' %}"
+         {% if app == 'accounts' and request.resolver_match.url_name != 'role_list' %}aria-current="page"{% endif %}>
+        <i class="bi bi-people" aria-hidden="true"></i>
+        <span>Users</span>
+      </a>
+    {% endif %}
+
+    {% if perms.departments.view_department %}
+      <a class="dms-nav-link{% if app == 'departments' %} active{% endif %}"
+         href="{% url 'departments:list' %}"
+         {% if app == 'departments' %}aria-current="page"{% endif %}>
+        <i class="bi bi-diagram-3" aria-hidden="true"></i>
+        <span>Departments</span>
+      </a>
+    {% endif %}
+
+    {% if perms.auth.view_group %}
+      <a class="dms-nav-link{% if app == 'accounts' and request.resolver_match.url_name == 'role_list' %} active{% endif %}"
+         href="{% url 'accounts:role_list' %}"
+         {% if app == 'accounts' and request.resolver_match.url_name == 'role_list' %}aria-current="page"{% endif %}>
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>
+        <span>Roles &amp; Permissions</span>
+      </a>
+    {% endif %}
+
+    {% if user.is_staff %}
+      <a class="dms-nav-link" href="{% url 'admin:index' %}">
+        <i class="bi bi-sliders" aria-hidden="true"></i>
+        <span>Django admin</span>
+      </a>
+    {% endif %}
+  {% endif %}
+</nav>
+
+<div class="dms-sidebar-footer">
+  <span class="dms-sidebar-footer-title">Foundation build</span>
+  <span class="dms-sidebar-footer-meta">v0.1.0 · Internal use only</span>
+</div>
+{% endwith %}

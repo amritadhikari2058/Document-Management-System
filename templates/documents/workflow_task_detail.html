@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}{{ task.get_task_type_display }} task · {{ document.document_number }}{% endblock %}
+{% block breadcrumb %}Document Registry / {{ document.document_number }} / {{ task.get_task_type_display }} task{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Workflow task · {{ task.get_task_type_display }}</p>
+    <h1 class="dms-page-title">{{ document.document_number }} — {{ document.title }}</h1>
+    <p class="dms-page-subtitle">
+      Revision {{ revision.revision_label }} · cycle {{ task.cycle_sequence }} ·
+      task status {{ task.get_status_display }}
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: {{ revision.get_status_display }}</span>
+    <span class="dms-chip"><i class="bi bi-arrow-repeat"></i>Current cycle: {{ revision.current_workflow_cycle }}</span>
+    {% if task.task_type == 'review' %}
+      <a class="btn btn-outline-secondary" href="{% url 'documents:review_task_list' %}">My review tasks</a>
+    {% else %}
+      <a class="btn btn-outline-secondary" href="{% url 'documents:approval_task_list' %}">My approval tasks</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'documents:detail' document.pk %}">Back to document</a>
+  </div>
+</div>
+
+{% if task_error %}
+  <div class="alert alert-danger" role="alert">
+    <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{{ task_error }}
+  </div>
+{% endif %}
+
+<div class="row g-3 g-xl-4 mb-4">
+  <div class="col-xl-7">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Document and revision</h2>
+          <p class="dms-card-subtitle">Controlled record under review</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl">
+          <dt>Document number</dt>
+          <dd><span class="dms-tag">{{ document.document_number }}</span></dd>
+          <dt>Title</dt>
+          <dd>{{ document.title }}</dd>
+          <dt>Category</dt>
+          <dd>{{ document.category.name }}</dd>
+          <dt>Owning department</dt>
+          <dd>{{ document.department.name }} <span class="dms-table-sub">({{ document.department.code }})</span></dd>
+          <dt>Document owner</dt>
+          <dd>{{ document.owner.get_full_name|default:document.owner.username }}</dd>
+          <dt>Revision</dt>
+          <dd>
+            <span class="dms-tag">{{ revision.revision_label }}</span>
+            <span class="dms-status {% if revision.status == 'IN_REVIEW' %}is-active{% else %}is-inactive{% endif %} ms-1">{{ revision.get_status_display }}</span>
+          </dd>
+          <dt>Change summary</dt>
+          <dd>{{ revision.change_summary|default:"No change summary recorded."|linebreaksbr }}</dd>
+          <dt>File</dt>
+          <dd>
+            {{ revision.original_filename }} · {{ revision.file_size|filesizeformat }}
+            <div class="dms-table-sub"><code title="{{ revision.checksum }}">{{ revision.checksum|truncatechars:24 }}</code></div>
+          </dd>
+          <dt>Uploaded</dt>
+          <dd>{{ revision.uploaded_at|date:"d M Y, H:i" }} by {{ revision.uploaded_by.get_full_name|default:revision.uploaded_by.username }}</dd>
+        </dl>
+        {% if can_download %}
+          <a class="btn btn-outline-secondary btn-sm"
+             href="{% url 'documents:revision_download' document.pk revision.pk %}">
+            <i class="bi bi-download me-1" aria-hidden="true"></i>Download revision
+          </a>
+        {% else %}
+          <p class="dms-form-hint mb-0">You are not authorised to download this file.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Task assignment</h2>
+          <p class="dms-card-subtitle">Assignment identity and decision record</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl dms-dl-tight">
+          <dt>Task type</dt>
+          <dd>{{ task.get_task_type_display }}</dd>
+          <dt>Task status</dt>
+          <dd>{{ task.get_status_display }}</dd>
+          <dt>Cycle</dt>
+          <dd>{{ task.cycle_sequence }}</dd>
+          <dt>Assigned to</dt>
+          <dd>{{ task.assigned_to.get_full_name|default:task.assigned_to.username }}</dd>
+          <dt>Assigned by</dt>
+          <dd>{{ task.assigning_user.get_full_name|default:task.assigning_user.username }}</dd>
+          <dt>Assignment reason</dt>
+          <dd>{{ task.assignment_reason|default:"—"|linebreaksbr }}</dd>
+          <dt>Assigned at</dt>
+          <dd>{{ task.assigned_at|date:"d M Y, H:i" }}</dd>
+          {% if task.started_at %}
+            <dt>Started</dt>
+            <dd>{{ task.started_at|date:"d M Y, H:i" }}</dd>
+          {% endif %}
+          {% if task.completed_at %}
+            <dt>Completed</dt>
+            <dd>{{ task.completed_at|date:"d M Y, H:i" }}</dd>
+          {% endif %}
+          {% if task.cancelled_at %}
+            <dt>Cancelled</dt>
+            <dd>{{ task.cancelled_at|date:"d M Y, H:i" }}</dd>
+          {% endif %}
+          {% if task.superseded_at %}
+            <dt>Superseded</dt>
+            <dd>{{ task.superseded_at|date:"d M Y, H:i" }}</dd>
+          {% endif %}
+          <dt>Decision</dt>
+          <dd>
+            {% if task.decision %}
+              <span class="dms-badge dms-badge-primary">{{ task.get_decision_display }}</span>
+            {% else %}
+              —
+            {% endif %}
+          </dd>
+          <dt>Comments</dt>
+          <dd>{{ task.comments|default:"—"|linebreaksbr }}</dd>
+          {% if task.acted_by %}
+            <dt>Acted by</dt>
+            <dd>{{ task.acted_by.get_full_name|default:task.acted_by.username }}</dd>
+          {% endif %}
+        </dl>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if task.task_type == 'approval' %}
+  <div class="card dms-card mb-4">
+    <div class="card-header dms-card-header">
+      <div>
+        <h2 class="dms-card-title">Review completion</h2>
+        <p class="dms-card-subtitle">The accepted review for this workflow cycle</p>
+      </div>
+    </div>
+    <div class="card-body">
+      {% if accepted_review %}
+        <dl class="dms-dl dms-dl-tight mb-0">
+          <dt>Reviewer</dt>
+          <dd>{{ accepted_review.acted_by.get_full_name|default:accepted_review.acted_by.username|default:accepted_review.assigned_to.get_full_name|default:accepted_review.assigned_to.username }}</dd>
+          <dt>Completed</dt>
+          <dd>{{ accepted_review.completed_at|date:"d M Y, H:i" }}</dd>
+          <dt>Decision</dt>
+          <dd>{{ accepted_review.get_decision_display }}</dd>
+          <dt>Review comments</dt>
+          <dd>{{ accepted_review.comments|default:"—"|linebreaksbr }}</dd>
+        </dl>
+      {% else %}
+        <p class="dms-form-hint mb-0">No accepted review is recorded for this cycle.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+
+{% if can_act %}
+  <div class="card dms-card mb-4">
+    <div class="card-header dms-card-header">
+      <div>
+        <h2 class="dms-card-title">
+          {% if task.task_type == 'review' %}Record review decision{% else %}Record approval decision{% endif %}
+        </h2>
+        <p class="dms-card-subtitle">
+          {% if task.task_type == 'review' %}
+            Accepting keeps the revision In Review. Requesting changes returns it to Draft.
+          {% else %}
+            Accepting does not release or make the revision effective. Rejecting returns it to Draft.
+          {% endif %}
+        </p>
+      </div>
+    </div>
+    <div class="card-body">
+      {% if can_start_task %}
+        <form method="post" action="{% url 'documents:task_start' task.pk %}" class="mb-3">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-play-circle me-1" aria-hidden="true"></i>Start task
+          </button>
+        </form>
+      {% endif %}
+
+      {% if action_form.non_field_errors %}
+        <div class="alert alert-danger" role="alert">
+          {% for error in action_form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+        </div>
+      {% endif %}
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in action_form %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ field.id_for_label }}">
+              {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+            {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        {% if task.task_type == 'review' %}
+          <p class="dms-form-hint">A comment is mandatory when requesting changes.</p>
+        {% else %}
+          <p class="dms-form-hint">A comment is mandatory when rejecting.</p>
+        {% endif %}
+        <div class="dms-form-actions">
+          <button type="submit" class="btn btn-primary">
+            {% if task.task_type == 'review' %}Submit review decision{% else %}Submit approval decision{% endif %}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% elif task_is_closed %}
+  <div class="alert alert-info" role="status">
+    This task is closed ({{ task.get_status_display }}) and retained as historical evidence.
+  </div>
+{% endif %}
+
+<div class="row g-3 g-xl-4">
+  <div class="col-xl-7">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Workflow history</h2>
+          <p class="dms-card-subtitle">Every task and assignment for this revision</p>
+        </div>
+      </div>
+      <div class="card-body">
+        {% for group in workflow_history_groups %}
+          <h3 class="dms-eyebrow">Cycle {{ group.cycle }}</h3>
+          <div class="table-responsive mb-3">
+            <table class="table dms-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Assignee</th>
+                  <th scope="col">Task status</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Comments</th>
+                  <th scope="col">Assignment info</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in group.tasks %}
+                  <tr>
+                    <td>
+                      {{ item.get_task_type_display }}
+                      {% if item.pk == task.pk %}<span class="dms-badge dms-badge-primary ms-1">Current</span>{% endif %}
+                    </td>
+                    <td>{{ item.assigned_to.get_full_name|default:item.assigned_to.username }}</td>
+                    <td>{{ item.get_status_display }}</td>
+                    <td>{{ item.get_decision_display }}</td>
+                    <td>{{ item.comments|default:"—"|linebreaksbr }}</td>
+                    <td>
+                      Assigned by {{ item.assigning_user.get_full_name|default:item.assigning_user.username }}
+                      <div class="dms-table-sub">{{ item.assigned_at|date:"d M Y, H:i" }}</div>
+                      {% if item.assignment_reason %}<div class="dms-table-sub">Reason: {{ item.assignment_reason }}</div>{% endif %}
+                      {% if item.superseded_at %}<div class="dms-table-sub">Superseded {{ item.superseded_at|date:"d M Y, H:i" }}</div>{% endif %}
+                      {% if item.cancelled_at %}<div class="dms-table-sub">Cancelled {{ item.cancelled_at|date:"d M Y, H:i" }}</div>{% endif %}
+                      {% if item.completed_at %}<div class="dms-table-sub">Completed {{ item.completed_at|date:"d M Y, H:i" }}</div>{% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% empty %}
+          <p class="dms-form-hint mb-0">No workflow history recorded.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Lifecycle history</h2>
+          <p class="dms-card-subtitle">Revision status transitions</p>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table dms-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">When</th>
+              <th scope="col">Action</th>
+              <th scope="col">Actor</th>
+              <th scope="col">Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for entry in lifecycle_history %}
+              <tr>
+                <td>{{ entry.timestamp|date:"d M Y, H:i" }}<div class="dms-table-sub">{{ entry.previous_status }} → {{ entry.new_status }}</div></td>
+                <td>{{ entry.get_action_display }}</td>
+                <td>{{ entry.acted_by.get_full_name|default:entry.acted_by.username }}</td>
+                <td>{{ entry.reason|default:"—"|linebreaksbr }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="4"><span class="text-muted">No lifecycle history.</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

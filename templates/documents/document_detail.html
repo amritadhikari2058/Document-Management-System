@@ -1,0 +1,490 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.document_number }}{% endblock %}
+{% block breadcrumb %}Document Registry / {{ document.document_number }}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Document · {{ document.category.name }}</p>
+    <h1 class="dms-page-title">{{ document.document_number }} — {{ document.title }}</h1>
+    <p class="dms-page-subtitle">
+      {{ document.description|default:"No description recorded for this document." }}
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    {% if document.is_active %}
+      <span class="dms-status is-active">Active</span>
+    {% else %}
+      <span class="dms-status is-inactive">Inactive</span>
+    {% endif %}
+    {% if document.is_active %}
+      <span class="dms-chip dms-chip-info">This document is active and available for distribution.</span>
+    {% else %}
+      <span class="dms-chip dms-chip-warning">This document is inactive and is not available for normal distribution.</span>
+    {% endif %}
+    {% if latest_revision %}
+      <span class="dms-chip"><i class="bi bi-bookmark-check"></i>Latest rev {{ latest_revision.revision_label }}</span>
+    {% endif %}
+    {% if can_download and latest_revision %}
+      <a class="btn btn-outline-secondary"
+         href="{% url 'documents:revision_download' document.pk latest_revision.pk %}">
+        <i class="bi bi-download me-1" aria-hidden="true"></i>Download latest
+      </a>
+    {% endif %}
+    {% if can_upload %}
+      <a class="btn btn-outline-secondary" href="{% url 'documents:revision_create' document.pk %}">
+        <i class="bi bi-upload me-1" aria-hidden="true"></i>Upload revision
+      </a>
+    {% endif %}
+    {% if can_edit %}
+      <a class="btn btn-primary" href="{% url 'documents:update' document.pk %}">
+        <i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit metadata
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% if document.current_effective_revision %}
+<div class="card dms-card mb-3">
+  <div class="card-header dms-card-header">
+    <div>
+      <h2 class="dms-card-title">Current effective revision</h2>
+    </div>
+  </div>
+  <div class="card-body">
+    <dl class="dms-dl">
+      <dt>Revision</dt>
+      <dd><strong>{{ document.current_effective_revision.revision_label }}</strong> of {{ document.document_number }}</dd>
+      <dt>Released</dt>
+      <dd>
+        {% if current_release %}
+          {{ current_release.released_at|date:"d M Y, H:i" }}
+          by {{ current_release.released_by.get_full_name|default:current_release.released_by.username }}
+          {% if current_release.reason %}
+            <br><small>Reason: {{ current_release.reason }}</small>
+          {% endif %}
+        {% else %}
+          —
+        {% endif %}
+      </dd>
+      <dt>Previous effective</dt>
+      <dd>
+        {% if current_release and current_release.previous_effective_revision %}
+          {{ current_release.previous_effective_revision.revision_label }}
+        {% else }
+          — (first effective revision)
+        {% endif %}
+      </dd>
+    </dl>
+  </div>
+</div>
+{% else %}
+<p class="dms-form-hint text-muted">
+  No revision has been released for this document.
+</p>
+{% endif %}
+
+{% if can_release and release_target %}
+<form method="post" class="mb-3"
+      action="{% url 'documents:release_revision' document.pk release_target.pk %}"
+      onsubmit="return confirm('Release revision {{ release_target.revision_label }} as the new effective controlled document? This will supersede the current effective revision.');">
+  {% csrf_token %}
+  <label class="form-label d-block mb-1" for="release-reason">Release reason (optional)</label>
+  <textarea name="reason" id="release-reason" class="form-control mb-2" rows="2"
+            placeholder="Optional reason for the release"></textarea>
+  <button type="submit" class="btn btn-primary">
+    <i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i>Release revision {{ release_target.revision_label }}
+  </button>
+</form>
+{% elif can_release %}
+<p class="dms-form-hint text-muted">
+  No revision is currently eligible for release. A revision must complete
+  review and approval first.
+</p>
+{% elif request.user.is_authenticated and document.current_effective_revision %}
+<p class="dms-form-hint text-muted">
+  Only authorized release managers can release revisions. The current effective revision
+  is {{ document.current_effective_revision.revision_label }}.
+</p>
+{% endif %}
+
+<div class="row g-3 g-xl-4 mb-4">
+  <div class="col-xl-7">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Document metadata</h2>
+          <p class="dms-card-subtitle">Permanent identity and ownership</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl">
+          <dt>Document number</dt>
+          <dd><span class="dms-tag">{{ document.document_number }}</span></dd>
+          <dt>Category</dt>
+          <dd>{{ document.category.name }}</dd>
+          <dt>Owning department</dt>
+          <dd>{{ document.department.name }} <span class="dms-table-sub">({{ document.department.code }})</span></dd>
+          <dt>Document owner</dt>
+          <dd>{{ document.owner.get_full_name|default:document.owner.username }}</dd>
+          <dt>Created by</dt>
+          <dd>{{ document.created_by.get_full_name|default:document.created_by.username }}</dd>
+          <dt>Registered</dt>
+          <dd>{{ document.created_at|date:"d M Y, H:i" }}</dd>
+          <dt>Last updated</dt>
+          <dd>{{ document.updated_at|date:"d M Y, H:i" }}</dd>
+          <dt>Revisions</dt>
+          <dd>{{ revisions|length }} record{{ revisions|length|pluralize }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Current revision</h2>
+          <p class="dms-card-subtitle">The latest controlled file</p>
+        </div>
+        {% if latest_revision %}
+          <span class="dms-badge dms-badge-primary">{{ latest_revision.revision_label }}</span>
+        {% endif %}
+      </div>
+      <div class="card-body">
+        {% if latest_revision %}
+          <dl class="dms-dl dms-dl-tight">
+            <dt>Revision label</dt>
+            <dd>{{ latest_revision.revision_label }}</dd>
+            <dt>Revision status</dt>
+            <dd><span class="dms-status {% if latest_revision.status == 'IN_REVIEW' %}is-active{% else %}is-inactive{% endif %}">{{ latest_revision.get_status_display }}</span></dd>
+            <dt>Workflow cycle</dt>
+            <dd>{{ latest_revision.current_workflow_cycle }}</dd>
+            <dt>File</dt>
+            <dd>{{ latest_revision.original_filename }}</dd>
+            <dt>Size</dt>
+            <dd>{{ latest_revision.file_size|filesizeformat }}</dd>
+            <dt>SHA-256</dt>
+            <dd><code class="dms-checksum">{{ latest_revision.checksum }}</code></dd>
+            <dt>Uploaded by</dt>
+            <dd>{{ latest_revision.uploaded_by.get_full_name|default:latest_revision.uploaded_by.username }}</dd>
+            <dt>Uploaded</dt>
+            <dd>{{ latest_revision.uploaded_at|date:"d M Y, H:i" }}</dd>
+          </dl>
+          {% if latest_revision.change_summary %}
+            <p class="dms-form-hint mt-3">
+              <i class="bi bi-journal-text me-1" aria-hidden="true"></i>{{ latest_revision.change_summary }}
+            </p>
+          {% endif %}
+          {% if can_download %}
+            <a class="btn btn-outline-secondary btn-sm mt-3"
+               href="{% url 'documents:revision_download' document.pk latest_revision.pk %}">
+              <i class="bi bi-download me-1" aria-hidden="true"></i>Download revision
+            </a>
+          {% endif %}
+        {% else %}
+          <div class="dms-empty dms-empty-sm">
+            <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-file-earmark-x"></i></span>
+            <p class="dms-empty-title">No revision recorded</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card dms-card mb-4">
+  <div class="card-header dms-card-header">
+    <div>
+      <h2 class="dms-card-title">Revision history</h2>
+      <p class="dms-card-subtitle">
+        Every revision is preserved with its lifecycle status, workflow cycle,
+        file, checksum and uploader.
+      </p>
+    </div>
+    <span class="dms-chip"><i class="bi bi-layers"></i>{{ revisions|length }} revision{{ revisions|length|pluralize }}</span>
+  </div>
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col" class="text-end">#</th>
+          <th scope="col">Label</th>
+          <th scope="col">Revision status</th>
+          <th scope="col" class="text-end">Cycle</th>
+          <th scope="col">File</th>
+          <th scope="col">Uploaded</th>
+          <th scope="col">Uploaded by</th>
+          <th scope="col">Change summary</th>
+          <th scope="col" class="text-end">Download</th>
+          <th scope="col" class="text-end">Lifecycle actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for section in revision_sections %}
+          {% with revision=section.revision %}
+          <tr>
+            <td class="text-end dms-numeric">{{ revision.sequence }}</td>
+            <td>
+              <span class="dms-tag">{{ revision.revision_label }}</span>
+              {% if revision.pk == latest_revision.pk %}<span class="dms-badge dms-badge-primary ms-1">Latest</span>{% endif %}
+            </td>
+            <td>
+              <span class="dms-status {% if revision.status == 'IN_REVIEW' %}is-active{% else %}is-inactive{% endif %}">
+                {{ revision.get_status_display }}
+              </span>
+            </td>
+            <td class="text-end dms-numeric">{{ revision.current_workflow_cycle }}</td>
+            <td>
+              {{ revision.original_filename }}
+              <div class="dms-table-sub">
+                {{ revision.file_size|filesizeformat }} · <code title="{{ revision.checksum }}">{{ revision.checksum|truncatechars:18 }}</code>
+              </div>
+            </td>
+            <td>{{ revision.uploaded_at|date:"d M Y" }}<div class="dms-table-sub">{{ revision.uploaded_at|date:"H:i" }}</div></td>
+            <td>{{ revision.uploaded_by.get_full_name|default:revision.uploaded_by.username }}</td>
+            <td>{{ revision.change_summary|default:"—"|truncatechars:80 }}</td>
+            <td class="text-end">
+              {% if can_download %}
+                <a class="btn btn-sm btn-outline-secondary"
+                   href="{% url 'documents:revision_download' document.pk revision.pk %}">
+                  <i class="bi bi-download" aria-hidden="true"></i><span class="visually-hidden">Download {{ revision.revision_label }}</span>
+                </a>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <div class="dms-row-actions">
+                {% if section.can_submit %}
+                  <a class="btn btn-sm btn-primary"
+                     href="{% url 'documents:revision_submit_for_review' document.pk revision.pk %}">
+                    Submit for review
+                  </a>
+                {% endif %}
+                {% if section.can_withdraw %}
+                  <a class="btn btn-sm btn-outline-secondary"
+                     href="{% url 'documents:revision_withdraw_from_review' document.pk revision.pk %}">
+                    Withdraw
+                  </a>
+                {% endif %}
+                {% if not section.can_submit and not section.can_withdraw %}
+                  <span class="text-muted">—</span>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endwith %}
+        {% empty %}
+          <tr>
+            <td colspan="10">
+              <div class="dms-empty dms-empty-sm">
+                <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-layers"></i></span>
+                <p class="dms-empty-title">No revisions</p>
+                <p class="dms-empty-text">The document has no stored revision record.</p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% for section in revision_sections %}
+  {% with revision=section.revision %}
+  <div class="card dms-card mb-4" id="workflow-rev-{{ revision.pk }}">
+    <div class="card-header dms-card-header">
+      <div>
+        <h2 class="dms-card-title">Workflow and lifecycle · revision {{ revision.revision_label }}</h2>
+        <p class="dms-card-subtitle">
+          Revision status and task status are separate: a revision can be In Review while review and approval tasks move through their own states.
+        </p>
+      </div>
+      <div class="dms-page-meta">
+        <span class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: {{ revision.get_status_display }}</span>
+        <span class="dms-chip"><i class="bi bi-arrow-repeat"></i>Current cycle: {{ revision.current_workflow_cycle }}</span>
+      </div>
+    </div>
+    <div class="card-body">
+      {% if section.can_submit or section.can_withdraw or section.can_manage_workflow %}
+        <div class="dms-form-actions mb-3">
+          {% if section.can_submit %}
+            <a class="btn btn-sm btn-primary"
+               href="{% url 'documents:revision_submit_for_review' document.pk revision.pk %}">
+              Submit for review
+            </a>
+          {% endif %}
+          {% if section.can_withdraw %}
+            <a class="btn btn-sm btn-outline-secondary"
+               href="{% url 'documents:revision_withdraw_from_review' document.pk revision.pk %}">
+              Withdraw from review
+            </a>
+          {% endif %}
+          {% if section.can_assign_reviewer %}
+            <a class="btn btn-sm btn-outline-secondary"
+               href="{% url 'documents:revision_assign_reviewer' document.pk revision.pk %}">
+              Assign reviewer
+            </a>
+          {% endif %}
+          {% if section.can_assign_approver %}
+            <a class="btn btn-sm btn-outline-secondary"
+               href="{% url 'documents:revision_assign_approver' document.pk revision.pk %}">
+              Assign approver
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <h3 class="dms-card-title mb-2">Current cycle tasks (cycle {{ revision.current_workflow_cycle }})</h3>
+      {% if section.current_cycle_tasks %}
+        <div class="table-responsive mb-4">
+          <table class="table dms-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Assignee</th>
+                <th scope="col">Task status</th>
+                <th scope="col">Decision</th>
+                <th scope="col">Comments</th>
+                <th scope="col">Assignment info</th>
+                <th scope="col" class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for task in section.current_cycle_tasks %}
+                <tr>
+                  <td>
+                    {{ task.get_task_type_display }}
+                    <div class="dms-table-sub">Cycle {{ task.cycle_sequence }}</div>
+                  </td>
+                  <td>{{ task.assigned_to.get_full_name|default:task.assigned_to.username }}</td>
+                  <td>
+                    <span class="dms-badge {% if task.status == 'completed' %}dms-badge-primary{% elif task.status == 'pending' or task.status == 'in_progress' %}dms-badge-warn{% endif %}">
+                      {{ task.get_status_display }}
+                    </span>
+                  </td>
+                  <td>{{ task.get_decision_display }}</td>
+                  <td>{{ task.comments|default:"—"|linebreaksbr }}</td>
+                  <td>
+                    Assigned by {{ task.assigning_user.get_full_name|default:task.assigning_user.username }}
+                    <div class="dms-table-sub">Assigned {{ task.assigned_at|date:"d M Y, H:i" }}</div>
+                    {% if task.assignment_reason %}
+                      <div class="dms-table-sub">Reason: {{ task.assignment_reason }}</div>
+                    {% endif %}
+                    {% if task.started_at %}
+                      <div class="dms-table-sub">Started {{ task.started_at|date:"d M Y, H:i" }}</div>
+                    {% endif %}
+                    {% if task.completed_at %}
+                      <div class="dms-table-sub">Completed {{ task.completed_at|date:"d M Y, H:i" }}</div>
+                    {% endif %}
+                    {% if task.cancelled_at %}
+                      <div class="dms-table-sub">Cancelled {{ task.cancelled_at|date:"d M Y, H:i" }}</div>
+                    {% endif %}
+                    {% if task.superseded_at %}
+                      <div class="dms-table-sub">Superseded {{ task.superseded_at|date:"d M Y, H:i" }}</div>
+                    {% endif %}
+                    {% if task.acted_by %}
+                      <div class="dms-table-sub">Acted by {{ task.acted_by.get_full_name|default:task.acted_by.username }}</div>
+                    {% endif %}
+                  </td>
+                  <td class="text-end">
+                    <div class="dms-row-actions">
+                      {% if task.assigned_to_id == user.id %}
+                        <a class="btn btn-sm btn-outline-secondary"
+                           href="{% url 'documents:task_detail' task.pk %}">
+                          View task
+                        </a>
+                      {% endif %}
+                      {% if section.can_manage_workflow and task.status == 'pending' or section.can_manage_workflow and task.status == 'in_progress' %}
+                        <a class="btn btn-sm btn-outline-secondary"
+                           href="{% url 'documents:workflow_task_reassign' document.pk task.pk %}">
+                          Reassign
+                        </a>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="dms-form-hint">No tasks have been assigned in the current workflow cycle.</p>
+      {% endif %}
+
+      {% if section.historical_task_groups %}
+        <h3 class="dms-card-title mb-2">Historical cycles and assignments</h3>
+        {% for group in section.historical_task_groups %}
+          <h4 class="dms-eyebrow">Cycle {{ group.cycle }}</h4>
+          <div class="table-responsive mb-3">
+            <table class="table dms-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Task</th>
+                  <th scope="col">Assignee</th>
+                  <th scope="col">Task status</th>
+                  <th scope="col">Decision</th>
+                  <th scope="col">Comments</th>
+                  <th scope="col">Assignment info</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for task in group.tasks %}
+                  <tr>
+                    <td>{{ task.get_task_type_display }}</td>
+                    <td>{{ task.assigned_to.get_full_name|default:task.assigned_to.username }}</td>
+                    <td>{{ task.get_status_display }}</td>
+                    <td>{{ task.get_decision_display }}</td>
+                    <td>{{ task.comments|default:"—"|linebreaksbr }}</td>
+                    <td>
+                      Assigned by {{ task.assigning_user.get_full_name|default:task.assigning_user.username }}
+                      <div class="dms-table-sub">Assigned {{ task.assigned_at|date:"d M Y, H:i" }}</div>
+                      {% if task.assignment_reason %}<div class="dms-table-sub">Reason: {{ task.assignment_reason }}</div>{% endif %}
+                      {% if task.cancelled_at %}<div class="dms-table-sub">Cancelled {{ task.cancelled_at|date:"d M Y, H:i" }}</div>{% endif %}
+                      {% if task.superseded_at %}<div class="dms-table-sub">Superseded {{ task.superseded_at|date:"d M Y, H:i" }}</div>{% endif %}
+                      {% if task.completed_at %}<div class="dms-table-sub">Completed {{ task.completed_at|date:"d M Y, H:i" }}</div>{% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% endfor %}
+      {% endif %}
+
+      <h3 class="dms-card-title mb-2">Lifecycle history</h3>
+      {% if section.lifecycle_history %}
+        <div class="table-responsive">
+          <table class="table dms-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Timestamp</th>
+                <th scope="col">Action</th>
+                <th scope="col">Status transition</th>
+                <th scope="col">Actor</th>
+                <th scope="col">Reason</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in section.lifecycle_history %}
+                <tr>
+                  <td>{{ entry.timestamp|date:"d M Y, H:i" }}</td>
+                  <td>{{ entry.get_action_display }}</td>
+                  <td>{{ entry.previous_status }} → {{ entry.new_status }}</td>
+                  <td>{{ entry.acted_by.get_full_name|default:entry.acted_by.username }}</td>
+                  <td>{{ entry.reason|default:"—"|linebreaksbr }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="dms-form-hint">No lifecycle transitions recorded for this revision.</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endwith %}
+{% endfor %}
+{% endblock %}

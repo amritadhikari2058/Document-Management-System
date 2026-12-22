@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form_mode == "create" %}New department{% else %}Edit department{% endif %}{% endblock %}
+{% block breadcrumb %}Departments / {% if form_mode == "create" %}New{% else %}Edit{% endif %}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Administration</p>
+    <h1 class="dms-page-title">{% if form_mode == "create" %}New department{% else %}Edit {{ form.instance.name }}{% endif %}</h1>
+    <p class="dms-page-subtitle">
+      Departments group employees for authorisation and reporting.
+    </p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-body">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% for field in form %}
+            <div class="mb-3">
+              {% if field.field.widget.input_type == "checkbox" %}
+                <div class="form-check">
+                  {{ field }}
+                  <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                </div>
+              {% else %}
+                <label class="form-label" for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+                </label>
+                {{ field }}
+              {% endif %}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="dms-form-actions">
+            <button type="submit" class="btn btn-primary">
+              {% if form_mode == "create" %}Create department{% else %}Save changes{% endif %}
+            </button>
+            <a class="btn btn-outline-secondary"
+               href="{% if form_mode == 'edit' %}{{ form.instance.get_absolute_url }}{% else %}{% url 'departments:list' %}{% endif %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Lifecycle action · {{ document.document_number }}{% endblock %}
+
+{% block breadcrumb %}Document Registry / {{ document.document_number }} / Lifecycle{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Document · {{ document.document_number }}</p>
+    <h1 class="dms-page-title">
+      {% if action_type == "submit" %}Submit for review{% else %}Withdraw from review{% endif %}
+    </h1>
+    <p class="dms-page-subtitle">
+      {% if action_type == "submit" %}Transition the revision from Draft to In Review and assign a reviewer{% else %}Transition the revision from In Review back to Draft{% endif %}
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-hourglass"></i>Revision {{ revision.revision_label }}</span>
+    <span class="dms-chip"><i class="bi bi-arrow-repeat"></i>Cycle {{ revision.current_workflow_cycle }}</span>
+    <a class="btn btn-outline-secondary" href="{{ document.get_absolute_url }}">Back to document</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-body">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            {% if field.is_hidden %}
+              {{ field }}
+            {% else %}
+              <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+                {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+              </div>
+            {% endif %}
+          {% endfor %}
+
+          <div class="dms-form-actions">
+            <button type="submit" class="btn btn-primary">
+              {% if action_type == "submit" %}Submit for review{% else %}Withdraw from review{% endif %}
+            </button>
+            <a class="btn btn-outline-secondary" href="{{ document.get_absolute_url }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">{% if action_type == "submit" %}Submit for review{% else %}Withdraw from review{% endif %}</h2>
+          <p class="dms-card-subtitle">Controlled document handling</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl dms-dl-tight">
+          <dt>Revision</dt>
+          <dd>{{ revision.revision_label }}</dd>
+          <dt>Revision status</dt>
+          <dd>{{ revision.get_status_display }}</dd>
+          <dt>Workflow cycle</dt>
+          <dd>{{ revision.current_workflow_cycle }}</dd>
+        </dl>
+        {% if action_type == "submit" %}
+          <p class="dms-form-hint mt-3">
+            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+            A reviewer must be selected. Submitting opens a new workflow cycle and creates the review task immediately.
+          </p>
+          <p class="dms-form-hint">
+            <i class="bi bi-shield-check me-1" aria-hidden="true"></i>
+            The document author cannot review their own revision.
+          </p>
+        {% else %}
+          <p class="dms-form-hint mt-3">
+            <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+            A reason is required. Any active review or approval task is cancelled and retained in history.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

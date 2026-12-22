@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form_mode == "create" %}Register document{% else %}Edit {{ document.document_number }}{% endif %}{% endblock %}
+{% block breadcrumb %}Document Registry / {% if form_mode == "create" %}Register{% else %}Edit {{ document.document_number }}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Document Registry</p>
+    <h1 class="dms-page-title">
+      {% if form_mode == "create" %}Register document{% else %}Edit {{ document.document_number }}{% endif %}
+    </h1>
+    <p class="dms-page-subtitle">
+      {% if form_mode == "create" %}
+        Registering a document requires its first controlled file. The file is
+        stored privately and only available through an authorised download.
+      {% else %}
+        The document number is permanent. Owners can edit descriptive
+        metadata; department, owner and status are managed by document
+        administrators.
+      {% endif %}
+    </p>
+  </div>
+  {% if form_mode == "edit" %}
+    <div class="dms-page-meta">
+      <span class="dms-tag">{{ document.document_number }}</span>
+      {% if document.is_active %}
+        <span class="dms-status is-active">Active</span>
+      {% else %}
+        <span class="dms-status is-inactive">Inactive</span>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+<div class="row">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-body">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+
+          {% if form_mode == "edit" %}
+            <div class="mb-3">
+              <label class="form-label">Document number</label>
+              <input type="text" class="form-control" value="{{ document.document_number }}" readonly>
+              <div class="form-text">Permanent identifier; it cannot be changed after registration.</div>
+            </div>
+          {% endif %}
+
+          {% for field in form %}
+            <div class="mb-3">
+              {% if field.field.widget.input_type == "checkbox" %}
+                <div class="form-check">
+                  {{ field }}
+                  <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                </div>
+              {% else %}
+                <label class="form-label" for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+                </label>
+                {{ field }}
+              {% endif %}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="dms-form-actions">
+            <button type="submit" class="btn btn-primary">
+              {% if form_mode == "create" %}Register document{% else %}Save changes{% endif %}
+            </button>
+            <a class="btn btn-outline-secondary"
+               href="{% if form_mode == 'edit' %}{{ document.get_absolute_url }}{% else %}{% url 'documents:list' %}{% endif %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Controlled record rules</h2>
+          <p class="dms-card-subtitle">What happens when you save</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <ul class="dms-auth-features mb-0">
+          <li>
+            <span class="dms-auth-feature-icon"><i class="bi bi-shield-lock"></i></span>
+            <div>
+              <strong>Private storage</strong>
+              <span>Files are never linked from a public media URL.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dms-auth-feature-icon"><i class="bi bi-fingerprint"></i></span>
+            <div>
+              <strong>SHA-256 checksum</strong>
+              <span>The checksum is captured when the revision is stored.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dms-auth-feature-icon"><i class="bi bi-clock-history"></i></span>
+            <div>
+              <strong>Immutable history</strong>
+              <span>Existing revisions and files are preserved, never overwritten.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

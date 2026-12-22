@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}{{ account.get_full_name|default:account.username }}{% endblock %}
+{% block breadcrumb %}Users / {{ account.username }}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">User account</p>
+    <h1 class="dms-page-title">{{ account.get_full_name|default:account.username }}</h1>
+    <p class="dms-page-subtitle">
+      {{ account.job_title|default:"No job title recorded" }}
+      {% if account.employee_id %}· Employee ID {{ account.employee_id }}{% endif %}
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    {% if account.is_active %}
+      <span class="dms-status is-active">Active</span>
+    {% else %}
+      <span class="dms-status is-inactive">Inactive</span>
+    {% endif %}
+    {% if account.is_superuser %}
+      <span class="dms-badge dms-badge-warn">Superuser</span>
+    {% endif %}
+    {% if can_change %}
+      <a class="btn btn-outline-secondary" href="{% url 'accounts:user_update' account.pk %}">
+        <i class="bi bi-pencil me-1" aria-hidden="true"></i>Edit
+      </a>
+      <form method="post" action="{% url 'accounts:user_toggle_active' account.pk %}"
+            onsubmit="return confirm('{% if account.is_active %}Deactivate this account? Its active department memberships will be deactivated and kept in history.{% else %}Activate this account?{% endif %}');">
+        {% csrf_token %}
+        {% if account.is_active %}
+          <button type="submit" class="btn btn-outline-danger"{% if is_self or is_last_superuser %} disabled title="{% if is_self %}You cannot deactivate your own account.{% else %}The last active superuser cannot be deactivated.{% endif %}"{% endif %}>
+            Deactivate
+          </button>
+        {% else %}
+          <button type="submit" class="btn btn-outline-success">Activate</button>
+        {% endif %}
+      </form>
+    {% endif %}
+  </div>
+</div>
+
+{% if is_self %}
+  <div class="alert alert-info" role="status">
+    <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+    This is your own account. You cannot deactivate it or remove your own administrative access.
+  </div>
+{% elif is_last_superuser %}
+  <div class="alert alert-warning" role="status">
+    <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+    This is the only active superuser. It cannot be deactivated.
+  </div>
+{% endif %}
+
+<div class="row g-3 g-xl-4">
+  <div class="col-xl-4">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Account details</h2>
+          <p class="dms-card-subtitle">Identity and access state</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl">
+          <dt>Username</dt>
+          <dd>{{ account.username }}</dd>
+          <dt>Email</dt>
+          <dd>{{ account.email|default:"—" }}</dd>
+          <dt>Employee ID</dt>
+          <dd>{{ account.employee_id|default:"—" }}</dd>
+          <dt>Job title</dt>
+          <dd>{{ account.job_title|default:"—" }}</dd>
+          <dt>Status</dt>
+          <dd>
+            {% if account.is_active %}
+              <span class="dms-status is-active">Active</span>
+            {% else %}
+              <span class="dms-status is-inactive">Inactive</span>
+            {% endif %}
+          </dd>
+          <dt>Last sign-in</dt>
+          <dd>{{ account.last_login|date:"d M Y, H:i"|default:"Never" }}</dd>
+          <dt>Joined</dt>
+          <dd>{{ account.date_joined|date:"d M Y" }}</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Roles</h2>
+          <p class="dms-card-subtitle">
+            Django groups grant permissions. Workflow assignment is handled per document.
+          </p>
+        </div>
+      </div>
+      <div class="card-body">
+        {% for group in account.groups.all %}
+          <span class="dms-role">{{ group.name }}</span>
+        {% empty %}
+          <p class="text-secondary mb-0">
+            This account has no role groups. It can sign in but has no module access.
+          </p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card dms-card mt-3 mt-xl-4">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Department memberships</h2>
+          <p class="dms-card-subtitle">Active memberships and retained history</p>
+        </div>
+        {% if perms.departments.view_department %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'departments:list' %}">
+            All departments
+          </a>
+        {% endif %}
+      </div>
+      <div class="table-responsive">
+        <table class="table dms-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Department</th>
+              <th scope="col">Primary</th>
+              <th scope="col">Joined</th>
+              <th scope="col">State</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for membership in active_memberships %}
+              <tr>
+                <td>
+                  <a class="dms-table-link" href="{{ membership.department.get_absolute_url }}">
+                    {{ membership.department.name }}
+                  </a>
+                  <div class="dms-table-sub">{{ membership.department.code }}</div>
+                </td>
+                <td>
+                  {% if membership.is_primary %}
+                    <span class="dms-badge dms-badge-primary">Primary</span>
+                  {% else %}
+                    <span class="text-secondary">—</span>
+                  {% endif %}
+                </td>
+                <td>{{ membership.joined_at|date:"d M Y" }}</td>
+                <td><span class="dms-status is-active">Active</span></td>
+              </tr>
+            {% endfor %}
+            {% for membership in membership_history %}
+              <tr>
+                <td>
+                  <a class="dms-table-link" href="{{ membership.department.get_absolute_url }}">
+                    {{ membership.department.name }}
+                  </a>
+                  <div class="dms-table-sub">{{ membership.department.code }}</div>
+                </td>
+                <td><span class="text-secondary">—</span></td>
+                <td>{{ membership.joined_at|date:"d M Y" }}</td>
+                <td><span class="dms-status is-inactive">Left department</span></td>
+              </tr>
+            {% endfor %}
+            {% if not active_memberships and not membership_history %}
+              <tr>
+                <td colspan="4">
+                  <div class="dms-empty dms-empty-sm">
+                    <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                    <p class="dms-empty-title">No department membership</p>
+                    <p class="dms-empty-text">
+                      Add this employee to a department from the department page.
+                    </p>
+                  </div>
+                </td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form_mode == "create" %}New category{% else %}Edit {{ category.name }}{% endif %}{% endblock %}
+{% block breadcrumb %}Document categories / {% if form_mode == "create" %}New{% else %}Edit{% endif %}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Document Registry</p>
+    <h1 class="dms-page-title">{% if form_mode == "create" %}New category{% else %}Edit {{ category.name }}{% endif %}</h1>
+    <p class="dms-page-subtitle">
+      Categories are configurable; adding one never requires a code change.
+      They cannot be deleted while documents reference them.
+    </p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xl-7">
+    <div class="card dms-card">
+      <div class="card-body">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.id_for_label }}">
+                {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+              </label>
+              {{ field }}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="dms-form-actions">
+            <button type="submit" class="btn btn-primary">
+              {% if form_mode == "create" %}Create category{% else %}Save changes{% endif %}
+            </button>
+            <a class="btn btn-outline-secondary" href="{% url 'documents:category_list' %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

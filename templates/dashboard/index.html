@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Quality management</p>
+    <h1 class="dms-page-title">Welcome back, {{ user.first_name|default:user.username }}</h1>
+    <p class="dms-page-subtitle">
+      Overview of controlled documentation, review workload and system access.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-clock-history"></i>Asia/Kathmandu</span>
+    <span class="dms-chip"><i class="bi bi-calendar3"></i>{% now "d M Y" %}</span>
+  </div>
+</div>
+
+<div class="row g-3 g-xl-4 mb-4">
+  {% for stat in stats %}
+    <div class="col-6 col-xl-3">
+      <div class="card dms-stat h-100">
+        <div class="card-body">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <span class="dms-stat-label">{{ stat.label }}</span>
+            <span class="dms-stat-icon" aria-hidden="true"><i class="bi {{ stat.icon }}"></i></span>
+          </div>
+          <p class="dms-stat-value">{{ stat.value }}</p>
+          <p class="dms-stat-caption">{{ stat.caption }}</p>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3 g-xl-4 mb-4">
+  <div class="col-xl-8">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Document overview</h2>
+          <p class="dms-card-subtitle">Controlled documents grouped by lifecycle status</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="dms-empty">
+          <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-folder2-open"></i></span>
+          <p class="dms-empty-title">No documents registered</p>
+          <p class="dms-empty-text">
+            Lifecycle breakdowns appear here once documents are registered in the system.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card dms-card h-100">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">My workflow tasks</h2>
+          <p class="dms-card-subtitle">Document tasks assigned to you</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <dl class="dms-dl dms-dl-tight mb-3">
+          <dt>Review tasks</dt>
+          <dd><span class="dms-badge dms-badge-warn">{{ review_task_count }}</span></dd>
+          <dt>Approval tasks</dt>
+          <dd><span class="dms-badge dms-badge-warn">{{ approval_task_count }}</span></dd>
+        </dl>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-sm btn-outline-secondary"
+             href="{% url 'documents:review_task_list' %}">
+            <i class="bi bi-clipboard-check me-1" aria-hidden="true"></i>Review tasks
+          </a>
+          <a class="btn btn-sm btn-outline-secondary"
+             href="{% url 'documents:approval_task_list' %}">
+            <i class="bi bi-patch-check me-1" aria-hidden="true"></i>Approval tasks
+          </a>
+        </div>
+        {% if not review_task_count and not approval_task_count %}
+          <p class="dms-form-hint mt-3 mb-0">
+            No review or approval tasks are currently assigned to you.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 g-xl-4">
+  <div class="col-12">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Recent activity</h2>
+          <p class="dms-card-subtitle">Latest events recorded in the system</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="dms-empty dms-empty-sm">
+          <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-activity"></i></span>
+          <p class="dms-empty-title">No activity recorded yet</p>
+          <p class="dms-empty-text">
+            Sign-ins and document actions will be reported here once the audit trail is enabled.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Upload revision · {{ document.document_number }}{% endblock %}
+{% block breadcrumb %}Document Registry / {{ document.document_number }} / New revision{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Document · {{ document.document_number }}</p>
+    <h1 class="dms-page-title">Upload revision</h1>
+    <p class="dms-page-subtitle">
+      A new revision record and a new private file are created. Existing
+      revisions are never overwritten.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-hash"></i>Next sequence {{ next_sequence }}</span>
+    <a class="btn btn-outline-secondary" href="{{ document.get_absolute_url }}">Back to document</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-body">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.id_for_label }}">
+                {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+              </label>
+              {{ field }}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="dms-form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-upload me-1" aria-hidden="true"></i>Upload revision
+            </button>
+            <a class="btn btn-outline-secondary" href="{{ document.get_absolute_url }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card dms-card">
+      <div class="card-header dms-card-header">
+        <div>
+          <h2 class="dms-card-title">Revision rules</h2>
+          <p class="dms-card-subtitle">Controlled document handling</p>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="dms-form-hint mt-0">
+          <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>
+          Files are stored privately and can only be downloaded by authorised
+          users.
+        </p>
+        <p class="dms-form-hint">
+          <i class="bi bi-fingerprint me-1" aria-hidden="true"></i>
+          A SHA-256 checksum is calculated from the uploaded file on the server.
+        </p>
+        <p class="dms-form-hint mb-0">
+          <i class="bi bi-layers me-1" aria-hidden="true"></i>
+          Revision labels must be unique within this document. Sequence
+          numbers are assigned by the system.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Access denied{% endblock %}
+{% block breadcrumb %}Access denied{% endblock %}
+
+{% block content %}
+<div class="card dms-card">
+  <div class="card-body">
+    <div class="dms-empty">
+      <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-shield-x"></i></span>
+      <p class="dms-empty-title">Access denied</p>
+      <p class="dms-empty-text">
+        Your account does not have permission to perform this action. If you
+        believe you should have access, ask a system administrator to review
+        your roles.
+      </p>
+      <div class="dms-form-actions justify-content-center border-0">
+        <a class="btn btn-primary" href="{% url 'dashboard:index' %}">Back to dashboard</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

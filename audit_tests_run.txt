@@ -1,0 +1,1106 @@
+﻿.\.venv\Scripts\python.exe : Using existing test database for alias 'default'...
+At line:1 char:1
++ .\.venv\Scripts\python.exe manage.py test apps.documents apps.dashboa ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using existing ...as 'default'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+...................................................................................................................[202
+6-12-20 10:16:43,825] WARNING django.request: Not Found: /documents/tasks/2246/
+[2026-12-20 10:16:43,856] WARNING django.request: Not Found: /documents/tasks/2246/
+[2026-12-20 10:16:43,888] WARNING django.request: Not Found: /documents/tasks/2246/
+[2026-12-20 10:16:43,914] WARNING django.request: Not Found: /documents/tasks/2246/
+..[2026-12-20 10:16:44,301] WARNING django.request: Bad Request: /documents/tasks/2250/
+..[2026-12-20 10:16:44,398] WARNING django.request: Forbidden (Permission denied): 
+/documents/1132/revisions/2096/assign-reviewer/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1183, in get
+    self._check_manage(request)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1096, in _check_manage
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to assign workflow tasks for this document.
+[2026-12-20 10:16:44,447] WARNING django.request: Forbidden (Permission denied): 
+/documents/1132/revisions/2096/assign-reviewer/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1200, in post
+    self._check_manage(request)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1096, in _check_manage
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to assign workflow tasks for this document.
+[2026-12-20 10:16:44,493] WARNING django.request: Forbidden (Permission denied): 
+/documents/1132/revisions/2096/assign-approver/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1183, in get
+    self._check_manage(request)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1096, in _check_manage
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to assign workflow tasks for this document.
+[2026-12-20 10:16:44,537] WARNING django.request: Forbidden (Permission denied): 
+/documents/1132/revisions/2096/assign-approver/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1200, in post
+    self._check_manage(request)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1096, in _check_manage
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to assign workflow tasks for this document.
+[2026-12-20 10:16:44,562] WARNING django.request: Not Found: /documents/1132/revisions/2096/assign-reviewer/
+[2026-12-20 10:16:44,583] WARNING django.request: Not Found: /documents/1132/revisions/2096/assign-reviewer/
+.[2026-12-20 10:16:44,639] WARNING django.request: Bad Request: /documents/1132/revisions/2097/assign-reviewer/
+[2026-12-20 10:16:44,670] WARNING django.request: Bad Request: /documents/1132/revisions/2097/assign-reviewer/
+[2026-12-20 10:16:44,737] WARNING django.request: Bad Request: /documents/1132/revisions/2097/assign-reviewer/
+[2026-12-20 10:16:44,772] WARNING django.request: Bad Request: /documents/1132/revisions/2097/assign-approver/
+.[2026-12-20 10:16:44,889] WARNING django.request: Bad Request: /documents/tasks/2252/
+.[2026-12-20 10:16:44,988] WARNING django.request: Bad Request: /documents/1132/tasks/2253/reassign/
+[2026-12-20 10:16:45,038] WARNING django.request: Bad Request: /documents/1132/tasks/2253/reassign/
+[2026-12-20 10:16:45,129] WARNING django.request: Bad Request: /documents/1132/tasks/2254/reassign/
+.[2026-12-20 10:16:45,339] WARNING django.request: Bad Request: /documents/1132/revisions/2101/assign-approver/
+[2026-12-20 10:16:45,377] WARNING django.request: Bad Request: /documents/1132/revisions/2101/assign-approver/
+.[2026-12-20 10:16:45,513] WARNING django.request: Not Found: /documents/1132/
+[2026-12-20 10:16:45,859] WARNING django.request: Not Found: /documents/tasks/2258/
+[2026-12-20 10:16:45,870] WARNING django.request: Not Found: /documents/1132/revisions/2102/download/
+[2026-12-20 10:16:45,892] WARNING django.request: Not Found: /documents/tasks/2258/start/
+.[2026-12-20 10:16:46,002] WARNING django.request: Not Found: /documents/tasks/2259/
+[2026-12-20 10:16:46,013] WARNING django.request: Not Found: /documents/1132/revisions/2103/download/
+.[2026-12-20 10:16:46,185] WARNING django.request: Not Found: /documents/tasks/2260/
+[2026-12-20 10:16:46,194] WARNING django.request: Not Found: /documents/1132/revisions/2104/download/
+.[2026-12-20 10:16:46,340] WARNING django.request: Not Found: /documents/tasks/2262/
+[2026-12-20 10:16:46,351] WARNING django.request: Not Found: /documents/1132/revisions/2105/download/
+.......[2026-12-20 10:16:47,801] WARNING django.request: Forbidden (Permission denied): 
+/documents/1132/tasks/2272/reassign/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1365, in post
+    self._check_manage(request)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 1285, in _check_manage
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to reassign workflow tasks for this document.
+[2026-12-20 10:16:47,828] WARNING django.request: Not Found: /documents/1132/tasks/2272/reassign/
+[2026-12-20 10:16:47,840] WARNING django.request: Not Found: /documents/1132/tasks/2272/reassign/
+..........[2026-12-20 10:16:49,471] WARNING django.request: Method Not Allowed (GET): /documents/tasks/2287/start/
+[2026-12-20 10:16:49,505] WARNING django.request: Not Found: /documents/tasks/2287/start/
+.[2026-12-20 10:16:49,678] WARNING django.request: Forbidden (Permission denied): 
+/documents/1132/revisions/2125/submit-for-review/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 537, in post
+    self._check_authorised(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 508, in _check_authorised
+    raise PermissionDenied(
+        "You are not authorised to submit this revision for review."
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to submit this revision for review.
+[2026-12-20 10:16:49,704] WARNING django.request: Not Found: /documents/1132/revisions/2125/submit-for-review/
+.[2026-12-20 10:16:49,805] WARNING django.request: Bad Request: /documents/1132/revisions/2126/submit-for-review/
+....[2026-12-20 10:16:50,094] WARNING django.request: Bad Request: /documents/1132/revisions/2130/submit-for-review/
+.....[2026-12-20 10:16:50,582] WARNING django.security.csrf: Forbidden (CSRF cookie not set.): 
+/documents/1132/revisions/2135/submit-for-review/
+..[2026-12-20 10:16:50,644] WARNING django.security.csrf: Forbidden (CSRF cookie not set.): /documents/tasks/2291/
+.[2026-12-20 10:16:50,706] WARNING django.request: Not Found: /documents/tasks/2292/
+[2026-12-20 10:16:50,727] WARNING django.request: Not Found: /documents/tasks/2292/
+[2026-12-20 10:16:50,753] WARNING django.request: Not Found: /documents/tasks/2292/
+[2026-12-20 10:16:50,774] WARNING django.request: Not Found: /documents/tasks/2292/
+[2026-12-20 10:16:50,809] WARNING django.request: Not Found: /documents/tasks/2293/
+......................[2026-12-20 10:17:31,534] WARNING django.request: Forbidden (Permission denied): /documents/new/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 199, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\edit.py", line 182, in 
+post
+    return super().post(request, *args, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\edit.py", line 151, in 
+post
+    return self.form_valid(form)
+           ~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 209, in form_valid
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: Document Authors can only register documents for departments in which they 
+have an active membership.
+....[2026-12-20 10:17:44,827] WARNING django.request: Not Found: /documents/1147/
+[2026-12-20 10:17:44,846] WARNING django.request: Not Found: /documents/1149/
+.....[2026-12-20 10:17:57,904] WARNING django.request: Not Found: /documents/1150/revisions/2159/download/
+..[2026-12-20 10:17:57,933] WARNING django.request: Not Found: /documents/1150/revisions/99999/download/
+..............[2026-12-20 10:18:40,840] WARNING django.request: Forbidden (Permission denied): 
+/admin/documents/documentrelease/28/change/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1945, in change_view
+    return self.changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1801, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1825, in _changeform_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+.[2026-12-20 10:18:41,710] WARNING django.request: Forbidden (Permission denied): 
+/admin/documents/documentrelease/28/delete/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+2162, in delete_view
+    return self._delete_view(request, object_id, extra_context)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+2180, in _delete_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+[2026-12-20 10:18:41,742] WARNING django.request: Forbidden (Permission denied): 
+/admin/documents/documentrelease/28/delete/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+2165, in delete_view
+    return self._delete_view(request, object_id, extra_context)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+2180, in _delete_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+..[2026-12-20 10:18:43,425] WARNING django.request: Forbidden (Permission denied): 
+/admin/documents/documentrelease/add/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1942, in add_view
+    return self.changeform_view(request, None, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1798, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1817, in _changeform_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+[2026-12-20 10:18:43,446] WARNING django.request: Forbidden (Permission denied): /admin/documents/documentrelease/add/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1942, in add_view
+    return self.changeform_view(request, None, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1801, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1817, in _changeform_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+..........[2026-12-20 10:19:09,415] WARNING django.request: Not Found: /documents/1184/edit/
+...[2026-12-20 10:19:09,521] WARNING django.request: Not Found: /documents/1183/edit/
+...[2026-12-20 10:19:24,464] WARNING django.request: Not Found: /documents/1189/revisions/2190/download/
+.[2026-12-20 10:19:24,492] WARNING django.request: Not Found: /documents/1189/revisions/2188/download/
+.[2026-12-20 10:19:24,516] WARNING django.request: Not Found: /documents/1189/revisions/2188/download/
+.[2026-12-20 10:19:24,547] WARNING django.request: Not Found: /documents/1189/revisions/2189/download/
+.[2026-12-20 10:19:24,586] WARNING django.request: Not Found: /documents/1189/revisions/2191/download/
+.[2026-12-20 10:19:25,409] WARNING django.request: Not Found: /documents/1189/revisions/2192/download/
+........[2026-12-20 10:19:40,172] WARNING django.request: Forbidden (Permission denied): 
+/documents/1190/revisions/2203/submit-for-review/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 537, in post
+    self._check_authorised(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 508, in _check_authorised
+    raise PermissionDenied(
+        "You are not authorised to submit this revision for review."
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to submit this revision for review.
+..[2026-12-20 10:19:40,228] WARNING django.request: Bad Request: /documents/1190/revisions/2205/withdraw-from-review/
+.[2026-12-20 10:19:40,307] WARNING django.request: Bad Request: /documents/1190/revisions/2206/submit-for-review/
+....[2026-12-20 10:19:40,548] WARNING django.request: Forbidden (Permission denied): 
+/documents/1190/revisions/2210/submit-for-review/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 537, in post
+    self._check_authorised(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 508, in _check_authorised
+    raise PermissionDenied(
+        "You are not authorised to submit this revision for review."
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to submit this revision for review.
+.[2026-12-20 10:19:40,655] WARNING django.request: Forbidden (Permission denied): 
+/documents/1190/revisions/2211/withdraw-from-review/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 484, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 62, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 632, in post
+    self._check_authorised(request)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 608, in _check_authorised
+    raise PermissionDenied(
+        "You are not authorised to withdraw this revision from review."
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to withdraw this revision from review.
+..[2026-12-20 10:19:40,852] WARNING django.request: Bad Request: /documents/1190/revisions/2213/withdraw-from-review/
+...[2026-12-20 10:19:57,761] WARNING django.request: Not Found: /documents/1197/revisions/2219/download/
+.[2026-12-20 10:20:00,299] WARNING django.request: Not Found: /documents/1198/revisions/2220/download/
+.[2026-12-20 10:20:12,037] WARNING django.request: Not Found: /documents/1199/revisions/new/
+..[2026-12-20 10:20:12,138] WARNING django.request: Forbidden (Permission denied): /documents/1199/revisions/new/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 420, in dispatch
+    raise PermissionDenied(
+    ...<2 lines>...
+    )
+django.core.exceptions.PermissionDenied: You are not allowed to upload revisions for this document.
+[2026-12-20 10:20:12,156] WARNING django.request: Not Found: /documents/1199/revisions/new/
+............................[2026-12-20 10:20:48,023] WARNING django.request: Method Not Allowed (GET): 
+/accounts/logout/
+...................[2026-12-20 10:20:57,512] WARNING django.request: Forbidden (Permission denied): /accounts/users/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 109, 
+in dispatch
+    return self.handle_no_permission()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Local Disk D\Document Management System\apps\accounts\views.py", line 47, in handle_no_permission
+    raise PermissionDenied(self.get_permission_denied_message())
+django.core.exceptions.PermissionDenied
+.[2026-12-20 10:20:57,579] WARNING django.request: Forbidden (Permission denied): /accounts/users/new/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 109, 
+in dispatch
+    return self.handle_no_permission()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Local Disk D\Document Management System\apps\accounts\views.py", line 47, in handle_no_permission
+    raise PermissionDenied(self.get_permission_denied_message())
+django.core.exceptions.PermissionDenied
+.[2026-12-20 10:20:57,691] WARNING django.request: Forbidden (Permission denied): /accounts/roles/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 109, 
+in dispatch
+    return self.handle_no_permission()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Local Disk D\Document Management System\apps\accounts\views.py", line 47, in handle_no_permission
+    raise PermissionDenied(self.get_permission_denied_message())
+django.core.exceptions.PermissionDenied
+.............[2026-12-20 10:21:08,057] WARNING django.request: Forbidden (Permission denied): 
+/accounts/users/5826/toggle-active/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\decorators.py", line 
+59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\decorators.py", line 
+56, in _view_wrapper
+    test_pass = test_func(request.user)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\decorators.py", line 
+129, in check_perms
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+..............................[2026-12-20 10:21:29,452] WARNING django.request: Method Not Allowed (GET): 
+/departments/1064/toggle-active/
+..[2026-12-20 10:21:30,316] WARNING django.request: Forbidden (Permission denied): /departments/new/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 109, 
+in dispatch
+    return self.handle_no_permission()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Local Disk D\Document Management System\apps\departments\views.py", line 31, in handle_no_permission
+    raise PermissionDenied(self.get_permission_denied_message())
+django.core.exceptions.PermissionDenied
+...................[2026-12-20 10:21:32,914] WARNING django.request: Forbidden (Permission denied): /departments/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 109, 
+in dispatch
+    return self.handle_no_permission()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Local Disk D\Document Management System\apps\departments\views.py", line 31, in handle_no_permission
+    raise PermissionDenied(self.get_permission_denied_message())
+django.core.exceptions.PermissionDenied
+.........
+----------------------------------------------------------------------
+Ran 376 tests in 395.736s
+
+OK
+Preserving test database for alias 'default'...
+
+Found 376 test(s).
+System check identified no issues (0 silenced).
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Updated role 'System Administrator': +0 permission(s), 56 total
+Updated role 'DMS Administrator': +0 permission(s), 10 total
+Updated role 'Document Controller': +0 permission(s), 2 total
+Updated role 'Department Head': +0 permission(s), 2 total
+Updated role 'Document Author': +0 permission(s), 1 total
+Updated role 'Document Reviewer': +0 permission(s), 1 total
+Updated role 'Document Approver': +0 permission(s), 1 total
+Updated role 'Read Only': +0 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Updated role 'System Administrator': +0 permission(s), 56 total
+Updated role 'DMS Administrator': +0 permission(s), 10 total
+Updated role 'Document Controller': +0 permission(s), 2 total
+Updated role 'Department Head': +0 permission(s), 2 total
+Updated role 'Document Author': +0 permission(s), 1 total
+Updated role 'Document Reviewer': +0 permission(s), 1 total
+Updated role 'Document Approver': +0 permission(s), 1 total
+Updated role 'Read Only': +0 permission(s), 2 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.

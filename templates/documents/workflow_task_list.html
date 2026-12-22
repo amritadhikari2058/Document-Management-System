@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block breadcrumb %}Document Registry / {{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Workflow · {{ task_type_label }} tasks</p>
+    <h1 class="dms-page-title">{{ page_title }}</h1>
+    <p class="dms-page-subtitle">
+      Only {{ task_type_label|lower }} tasks assigned to you are shown here.
+      Open a task to review the revision and record your decision.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-clock-history"></i>{{ active_tasks|length }} active</span>
+    <span class="dms-chip"><i class="bi bi-archive"></i>{{ history_tasks|length }} in history</span>
+    <a class="btn btn-outline-secondary" href="{% url 'documents:list' %}">Document Registry</a>
+  </div>
+</div>
+
+<div class="card dms-card mb-4">
+  <div class="card-header dms-card-header">
+    <div>
+      <h2 class="dms-card-title">Active tasks</h2>
+      <p class="dms-card-subtitle">Pending and in-progress assignments awaiting your action</p>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Document</th>
+          <th scope="col">Revision</th>
+          <th scope="col" class="text-end">Cycle</th>
+          <th scope="col">Task status</th>
+          <th scope="col">Assigned</th>
+          <th scope="col">Assignment note</th>
+          <th scope="col" class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in active_tasks %}
+          <tr>
+            <td>
+              <a class="dms-table-link" href="{% url 'documents:detail' task.revision.document.pk %}">
+                {{ task.revision.document.document_number }}
+              </a>
+              <div class="dms-table-sub">{{ task.revision.document.title }}</div>
+            </td>
+            <td>
+              <span class="dms-tag">{{ task.revision.revision_label }}</span>
+              <div class="dms-table-sub">Revision status: {{ task.revision.get_status_display }}</div>
+            </td>
+            <td class="text-end dms-numeric">{{ task.cycle_sequence }}</td>
+            <td>
+              <span class="dms-badge dms-badge-warn">{{ task.get_status_display }}</span>
+            </td>
+            <td>{{ task.assigned_at|date:"d M Y, H:i" }}</td>
+            <td>{{ task.assignment_reason|default:"—"|truncatechars:60 }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-primary" href="{% url 'documents:task_detail' task.pk %}">
+                Open task
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="7">
+              <div class="dms-empty dms-empty-sm">
+                <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-check2-square"></i></span>
+                <p class="dms-empty-title">No active {{ task_type_label|lower }} tasks</p>
+                <p class="dms-empty-text">Tasks assigned to you will appear here.</p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card dms-card">
+  <div class="card-header dms-card-header">
+    <div>
+      <h2 class="dms-card-title">Task history</h2>
+      <p class="dms-card-subtitle">Completed, cancelled and superseded assignments retained as audit evidence</p>
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Document</th>
+          <th scope="col">Revision</th>
+          <th scope="col" class="text-end">Cycle</th>
+          <th scope="col">Task status</th>
+          <th scope="col">Decision</th>
+          <th scope="col">Comments</th>
+          <th scope="col">Assignment info</th>
+          <th scope="col">Closed</th>
+          <th scope="col" class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for task in history_tasks %}
+          <tr>
+            <td>
+              {{ task.revision.document.document_number }}
+              <div class="dms-table-sub">{{ task.revision.document.title }}</div>
+            </td>
+            <td><span class="dms-tag">{{ task.revision.revision_label }}</span></td>
+            <td class="text-end dms-numeric">{{ task.cycle_sequence }}</td>
+            <td>{{ task.get_status_display }}</td>
+            <td>{{ task.get_decision_display }}</td>
+            <td>{{ task.comments|default:"—"|truncatechars:80 }}</td>
+            <td>
+              Assigned by {{ task.assigning_user.get_full_name|default:task.assigning_user.username }}
+              <div class="dms-table-sub">{{ task.assigned_at|date:"d M Y, H:i" }}</div>
+              {% if task.assignment_reason %}<div class="dms-table-sub">Reason: {{ task.assignment_reason }}</div>{% endif %}
+              {% if task.superseded_at %}<div class="dms-table-sub">Superseded {{ task.superseded_at|date:"d M Y, H:i" }}</div>{% endif %}
+              {% if task.cancelled_at %}<div class="dms-table-sub">Cancelled {{ task.cancelled_at|date:"d M Y, H:i" }}</div>{% endif %}
+              {% if task.completed_at %}<div class="dms-table-sub">Completed {{ task.completed_at|date:"d M Y, H:i" }}</div>{% endif %}
+            </td>
+            <td>
+              {{ task.completed_at|default:task.cancelled_at|default:task.superseded_at|date:"d M Y, H:i"|default:"—" }}
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="{% url 'documents:task_detail' task.pk %}">
+                View
+              </a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="9">
+              <div class="dms-empty dms-empty-sm">
+                <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-archive"></i></span>
+                <p class="dms-empty-title">No task history yet</p>
+                <p class="dms-empty-text">Completed and closed tasks will be listed here.</p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

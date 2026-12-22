@@ -1,0 +1,129 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1a33">
+  <title>Sign in · PharmaDMS</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%230b1a33'/%3E%3Cpath d='M5 11l6-6' stroke='%236ea8fe' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="dms-auth-body">
+  <main class="dms-auth">
+    <section class="dms-auth-brand d-none d-lg-flex">
+      <div class="dms-auth-brand-inner">
+        <div class="dms-brand-link dms-brand-link-light">
+          <span class="dms-brand-mark" aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>
+          <span class="dms-brand-text">
+            <span class="dms-brand-name">PharmaDMS</span>
+            <span class="dms-brand-sub">Document Control</span>
+          </span>
+        </div>
+
+        <h1>Controlled documents, one source of truth.</h1>
+        <p class="dms-auth-lead">
+          Register, review, approve and track the lifecycle of GMP-relevant
+          documentation in a single auditable system.
+        </p>
+
+        <ul class="dms-auth-features">
+          <li>
+            <span class="dms-auth-feature-icon" aria-hidden="true"><i class="bi bi-layers"></i></span>
+            <div>
+              <strong>Controlled versions</strong>
+              <span>Every revision is traceable to the person who created and approved it.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dms-auth-feature-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+            <div>
+              <strong>Structured review</strong>
+              <span>Reviewers and approvers are assigned per document, not by email.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dms-auth-feature-icon" aria-hidden="true"><i class="bi bi-shield-check"></i></span>
+            <div>
+              <strong>Audit-ready records</strong>
+              <span>Access and decisions are recorded for inspection readiness.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <p class="dms-auth-legal">Internal system · Authorised users only</p>
+    </section>
+
+    <section class="dms-auth-panel">
+      <div class="dms-auth-card">
+        <div class="dms-auth-mobile-brand d-lg-none">
+          <span class="dms-brand-mark" aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>
+          <span class="dms-brand-text">
+            <span class="dms-brand-name">PharmaDMS</span>
+            <span class="dms-brand-sub">Document Control</span>
+          </span>
+        </div>
+
+        <h2>Sign in</h2>
+        <p class="dms-auth-subtitle">Use your company account to access the system.</p>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
+            <i class="bi bi-exclamation-triangle-fill mt-1" aria-hidden="true"></i>
+            <div>
+              {% for error in form.non_field_errors %}
+                <div>{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'accounts:login' %}" novalidate>
+          {% csrf_token %}
+          {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+            {{ form.username }}
+            {% for error in form.username.errors %}
+              <div class="dms-field-error">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+            <div class="dms-password-field">
+              {{ form.password }}
+              <button type="button" class="dms-password-toggle" data-dms-password-toggle
+                      aria-label="Show password" aria-pressed="false">
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            {% for error in form.password.errors %}
+              <div class="dms-field-error">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg w-100">
+            <i class="bi bi-box-arrow-in-right me-2" aria-hidden="true"></i>Sign in
+          </button>
+        </form>
+
+        <p class="dms-auth-note">
+          <i class="bi bi-info-circle" aria-hidden="true"></i>
+          <span>Accounts are created by the system administrator. Contact your administrator if you need access.</span>
+        </p>
+      </div>
+
+      <p class="dms-auth-footer">© {% now "Y" %} PharmaDMS · Internal use only</p>
+    </section>
+  </main>
+
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

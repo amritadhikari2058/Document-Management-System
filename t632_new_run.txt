@@ -1,0 +1,745 @@
+﻿.\.venv\Scripts\python.exe : Using existing test database for alias 'default'...
+At line:1 char:1
++ .\.venv\Scripts\python.exe manage.py test apps.documents.test_release ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using existing ...as 'default'...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[2026-12-20 11:37:56,666] WARNING django.request: Bad Request: /documents/1452/revisions/2696/withdraw-from-review/
+...F..[2026-12-20 11:38:08,431] WARNING django.request: Forbidden (Permission denied): 
+/admin/documents/documentrevision/2714/change/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1945, in change_view
+    return self.changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1801, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1825, in _changeform_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+[2026-12-20 11:38:08,454] WARNING django.request: Forbidden (Permission denied): 
+/admin/documents/documentrelease/65/change/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 710, 
+in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\decorators\cache.py", line 80, 
+in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\sites.py", line 247, 
+in inner
+    return view(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1945, in change_view
+    return self.changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 48, in 
+_wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 192, in 
+_view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\utils\decorators.py", line 190, in 
+_view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1801, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\admin\options.py", line 
+1825, in _changeform_view
+    raise PermissionDenied
+django.core.exceptions.PermissionDenied
+...F[2026-12-20 11:38:19,789] WARNING django.request: Not Found: /documents/1468/
+......[2026-12-20 11:38:32,281] WARNING django.request: Method Not Allowed (GET): 
+/documents/1477/revisions/2740/release/
+[2026-12-20 11:38:32,288] WARNING django.request: Method Not Allowed (GET): /documents/1477/revisions/2740/release/
+.F[2026-12-20 11:38:33,104] WARNING django.request: Forbidden (Permission denied): 
+/documents/1482/revisions/2750/release/
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\exception.py", line 
+55, in inner
+    response = get_response(request)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\core\handlers\base.py", line 198, in 
+_get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 106, in 
+view
+    return self.dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 791, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 63, in dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\contrib\auth\mixins.py", line 74, in 
+dispatch
+    return super().dispatch(request, *args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Local Disk D\Document Management System\.venv\Lib\site-packages\django\views\generic\base.py", line 145, in 
+dispatch
+    return handler(request, *args, **kwargs)
+  File "C:\Local Disk D\Document Management System\apps\documents\views.py", line 810, in post
+    raise PermissionDenied(
+        "You are not authorised to release this revision."
+    )
+django.core.exceptions.PermissionDenied: You are not authorised to release this revision.
+[2026-12-20 11:38:33,124] WARNING django.request: Not Found: /documents/1482/
+[2026-12-20 11:38:33,133] WARNING django.request: Not Found: /documents/1482/revisions/2750/release/
+.F.[2026-12-20 11:38:33,502] WARNING django.request: Not Found: /documents/1484/revisions/2754/release/not-an-int/
+.F..[2026-12-20 11:38:34,141] WARNING django.request: Forbidden: /documents/1488/revisions/2763/release/
+.[2026-12-20 11:38:34,250] WARNING django.request: Forbidden: /documents/1489/revisions/2765/release/
+..[2026-12-20 11:38:34,507] WARNING django.request: Forbidden: /documents/1491/revisions/2769/release/
+......
+======================================================================
+FAIL: test_withdraw_control_hidden_for_effective_revision_only (apps.documents.test_release_regression.EffectiveRevisio
+nWithdrawalGuardTests.test_withdraw_control_hidden_for_effective_revision_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\apps\documents\test_release_regression.py", line 975, in 
+test_withdraw_control_hidden_for_effective_revision_only
+    self.assertNotContains(page, self.withdraw_url(document, effective))
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 :'/documents/1455/revisions/2703/withdraw-from-review/' unexpectedly found in the following 
+response
+b'<!doctype html>\n<html lang="en" data-bs-theme="light">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" 
+content="width=device-width, initial-scale=1">\n  <meta name="theme-color" content="#0b1a33">\n  <title>WD-G3 \xc2\xb7 
+PharmaDMS</title>\n  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 
+0 16 16\'%3E%3Crect width=\'16\' height=\'16\' rx=\'4\' fill=\'%230b1a33\'/%3E%3Cpath d=\'M5 11l6-6\' 
+stroke=\'%236ea8fe\' stroke-width=\'2\' stroke-linecap=\'round\'/%3E%3C/svg%3E">\n  <link rel="stylesheet" 
+href="/static/vendor/bootstrap/css/bootstrap.min.css">\n  <link rel="stylesheet" 
+href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css">\n  <link rel="stylesheet" href="/static/css/app.css">\n 
+ \n</head>\n<body class="dms-body">\n  <a class="visually-hidden-focusable dms-skip-link" href="#main-content">Skip to 
+main content</a>\n\n  <aside class="dms-sidebar d-none d-lg-flex flex-column" aria-label="Primary">\n    \n<div 
+class="dms-brand">\n  <a class="dms-brand-link" href="/dashboard/">\n    <span class="dms-brand-mark" 
+aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>\n    <span class="dms-brand-text">\n      <span 
+class="dms-brand-name">PharmaDMS</span>\n      <span class="dms-brand-sub">Document Control</span>\n    </span>\n  
+</a>\n</div>\n\n<nav class="dms-nav" aria-label="Main navigation">\n  <p class="dms-nav-label">Workspace</p>\n\n  <a 
+class="dms-nav-link"\n     href="/dashboard/"\n     >\n    <i class="bi bi-grid-1x2" aria-hidden="true"></i>\n    
+<span>Dashboard</span>\n  </a>\n\n  <p class="dms-nav-label">Quality documents</p>\n\n  <a class="dms-nav-link 
+active"\n     href="/documents/"\n     aria-current="page">\n    <i class="bi bi-file-earmark-text" 
+aria-hidden="true"></i>\n    <span>Document Registry</span>\n  </a>\n\n  <a class="dms-nav-link"\n     
+href="/documents/tasks/reviews/"\n     >\n    <i class="bi bi-clipboard-check" aria-hidden="true"></i>\n    
+<span>Review tasks</span>\n  </a>\n\n  <a class="dms-nav-link"\n     href="/documents/tasks/approvals/"\n     >\n    
+<i class="bi bi-patch-check" aria-hidden="true"></i>\n    <span>Approval tasks</span>\n  </a>\n\n  \n    <p 
+class="dms-nav-label">Administration</p>\n\n    \n\n    \n      <a class="dms-nav-link"\n         
+href="/accounts/users/"\n         >\n        <i class="bi bi-people" aria-hidden="true"></i>\n        
+<span>Users</span>\n      </a>\n    \n\n    \n      <a class="dms-nav-link"\n         href="/departments/"\n         
+>\n        <i class="bi bi-diagram-3" aria-hidden="true"></i>\n        <span>Departments</span>\n      </a>\n    \n\n  
+  \n\n    \n  \n</nav>\n\n<div class="dms-sidebar-footer">\n  <span class="dms-sidebar-footer-title">Foundation 
+build</span>\n  <span class="dms-sidebar-footer-meta">v0.1.0 \xc2\xb7 Internal use only</span>\n</div>\n\n\n  
+</aside>\n\n  <div class="offcanvas offcanvas-start dms-offcanvas" tabindex="-1" id="dmsMobileNav" 
+aria-labelledby="dmsMobileNavLabel">\n    <div class="offcanvas-header dms-offcanvas-header">\n      <span 
+class="dms-offcanvas-title" id="dmsMobileNavLabel">Navigation</span>\n      <button type="button" class="btn-close 
+btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>\n    </div>\n    <div 
+class="offcanvas-body d-flex flex-column p-0">\n      \n<div class="dms-brand">\n  <a class="dms-brand-link" 
+href="/dashboard/">\n    <span class="dms-brand-mark" aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>\n   
+ <span class="dms-brand-text">\n      <span class="dms-brand-name">PharmaDMS</span>\n      <span 
+class="dms-brand-sub">Document Control</span>\n    </span>\n  </a>\n</div>\n\n<nav class="dms-nav" aria-label="Main 
+navigation">\n  <p class="dms-nav-label">Workspace</p>\n\n  <a class="dms-nav-link"\n     href="/dashboard/"\n     >\n 
+   <i class="bi bi-grid-1x2" aria-hidden="true"></i>\n    <span>Dashboard</span>\n  </a>\n\n  <p 
+class="dms-nav-label">Quality documents</p>\n\n  <a class="dms-nav-link active"\n     href="/documents/"\n     
+aria-current="page">\n    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>\n    <span>Document 
+Registry</span>\n  </a>\n\n  <a class="dms-nav-link"\n     href="/documents/tasks/reviews/"\n     >\n    <i class="bi 
+bi-clipboard-check" aria-hidden="true"></i>\n    <span>Review tasks</span>\n  </a>\n\n  <a class="dms-nav-link"\n     
+href="/documents/tasks/approvals/"\n     >\n    <i class="bi bi-patch-check" aria-hidden="true"></i>\n    
+<span>Approval tasks</span>\n  </a>\n\n  \n    <p class="dms-nav-label">Administration</p>\n\n    \n\n    \n      <a 
+class="dms-nav-link"\n         href="/accounts/users/"\n         >\n        <i class="bi bi-people" 
+aria-hidden="true"></i>\n        <span>Users</span>\n      </a>\n    \n\n    \n      <a class="dms-nav-link"\n         
+href="/departments/"\n         >\n        <i class="bi bi-diagram-3" aria-hidden="true"></i>\n        
+<span>Departments</span>\n      </a>\n    \n\n    \n\n    \n  \n</nav>\n\n<div class="dms-sidebar-footer">\n  <span 
+class="dms-sidebar-footer-title">Foundation build</span>\n  <span class="dms-sidebar-footer-meta">v0.1.0 \xc2\xb7 
+Internal use only</span>\n</div>\n\n\n    </div>\n  </div>\n\n  <div class="dms-main">\n    <header 
+class="dms-topbar">\n      <button class="btn dms-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas"\n       
+       data-bs-target="#dmsMobileNav" aria-controls="dmsMobileNav" aria-label="Open navigation">\n        <i class="bi 
+bi-list"></i>\n      </button>\n\n      <div class="dms-breadcrumb d-none d-md-flex align-items-center gap-2">\n       
+ <span class="dms-breadcrumb-root">Workspace</span>\n        <i class="bi bi-chevron-right"></i>\n        <span 
+class="dms-breadcrumb-current">Document Registry / WD-G3</span>\n      </div>\n\n      <div class="ms-auto d-flex 
+align-items-center gap-2">\n        <span class="dms-chip d-none d-xl-inline-flex">\n          <i class="bi 
+bi-calendar3"></i>Sun, 20 Dec 2026\n        </span>\n\n        <div class="dropdown">\n          <button class="btn 
+dms-user-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"\n                  aria-expanded="false">\n      
+      <span class="dms-avatar" aria-hidden="true">C</span>\n            <span class="dms-user-meta d-none d-sm-flex 
+flex-column text-start">\n              <span class="dms-user-name">controller</span>\n              <span 
+class="dms-user-role">Employee</span>\n            </span>\n          </button>\n          <ul class="dropdown-menu 
+dropdown-menu-end dms-user-menu">\n            <li class="px-3 py-2">\n              <div 
+class="dms-user-menu-name">controller</div>\n              <div class="dms-user-menu-meta">\n                Signed in 
+as <strong>controller</strong>\n              </div>\n              \n            </li>\n            <li><hr 
+class="dropdown-divider"></li>\n            \n            <li>\n              <form method="post" 
+action="/accounts/logout/">\n                <input type="hidden" name="csrfmiddlewaretoken" 
+value="B76c1OCg2bcbmoiXGq2ktJTFeexB0b0lsFzlK9RjIbh0q8X2Q0sFUKC3M9bosqkG">\n                <button type="submit" 
+class="dropdown-item">\n                  <i class="bi bi-box-arrow-right me-2"></i>Sign out\n                
+</button>\n              </form>\n            </li>\n          </ul>\n        </div>\n      </div>\n    </header>\n\n  
+  <main id="main-content" class="dms-content">\n      \n\n      \n<div class="dms-page-head">\n  <div>\n    <p 
+class="dms-eyebrow">Document \xc2\xb7 SOP</p>\n    <h1 class="dms-page-title">WD-G3 \xe2\x80\x94 Release target 
+WD-G3</h1>\n    <p class="dms-page-subtitle">\n      Release regression document.\n    </p>\n  </div>\n  <div 
+class="dms-page-meta">\n    \n      <span class="dms-status is-active">Active</span>\n    \n    \n      <span 
+class="dms-chip"><i class="bi bi-bookmark-check"></i>Latest rev 3.0</span>\n    \n    \n      <a class="btn 
+btn-outline-secondary"\n         href="/documents/1455/revisions/2704/download/">\n        <i class="bi bi-download 
+me-1" aria-hidden="true"></i>Download latest\n      </a>\n    \n    \n      <a class="btn btn-outline-secondary" 
+href="/documents/1455/revisions/new/">\n        <i class="bi bi-upload me-1" aria-hidden="true"></i>Upload revision\n  
+    </a>\n    \n    \n      <a class="btn btn-primary" href="/documents/1455/edit/">\n        <i class="bi bi-pencil 
+me-1" aria-hidden="true"></i>Edit metadata\n      </a>\n    \n  </div>\n</div>\n\n\n\n\n<form method="post" 
+class="mb-3"\n      action="/documents/1455/revisions/2703/release/"\n      onsubmit="return confirm(\'Release 
+revision 2.0 as the new effective controlled document? This will supersede the current effective revision.\');">\n  
+<input type="hidden" name="csrfmiddlewaretoken" 
+value="B76c1OCg2bcbmoiXGq2ktJTFeexB0b0lsFzlK9RjIbh0q8X2Q0sFUKC3M9bosqkG">\n  <label class="form-label d-block mb-1" 
+for="release-reason">Release reason (optional)</label>\n  <textarea name="reason" id="release-reason" 
+class="form-control mb-2" rows="2"\n            placeholder="Optional reason for the release"></textarea>\n  <button 
+type="submit" class="btn btn-primary">\n    <i class="bi bi-arrow-up-circle me-1" aria-hidden="true"></i>Release 
+revision 2.0\n  </button>\n</form>\n\n\n<div class="row g-3 g-xl-4 mb-4">\n  <div class="col-xl-7">\n    <div 
+class="card dms-card h-100">\n      <div class="card-header dms-card-header">\n        <div>\n          <h2 
+class="dms-card-title">Document metadata</h2>\n          <p class="dms-card-subtitle">Permanent identity and 
+ownership</p>\n        </div>\n      </div>\n      <div class="card-body">\n        <dl class="dms-dl">\n          
+<dt>Document number</dt>\n          <dd><span class="dms-tag">WD-G3</span></dd>\n          <dt>Category</dt>\n         
+ <dd>SOP</dd>\n          <dt>Owning department</dt>\n          <dd>Quality Assurance <span 
+class="dms-table-sub">(QA)</span></dd>\n          <dt>Document owner</dt>\n          <dd>author.qa</dd>\n          
+<dt>Created by</dt>\n          <dd>author.qa</dd>\n          <dt>Registered</dt>\n          <dd>20 Dec 2026, 
+11:37</dd>\n          <dt>Last updated</dt>\n          <dd>20 Dec 2026, 11:37</dd>\n          <dt>Revisions</dt>\n     
+     <dd>3 records</dd>\n        </dl>\n      </div>\n    </div>\n  </div>\n\n  <div class="col-xl-5">\n    <div 
+class="card dms-card h-100">\n      <div class="card-header dms-card-header">\n        <div>\n          <h2 
+class="dms-card-title">Current revision</h2>\n          <p class="dms-card-subtitle">The latest controlled file</p>\n  
+      </div>\n        \n          <span class="dms-badge dms-badge-primary">3.0</span>\n        \n      </div>\n      
+<div class="card-body">\n        \n          <dl class="dms-dl dms-dl-tight">\n            <dt>Revision label</dt>\n   
+         <dd>3.0</dd>\n            <dt>Revision status</dt>\n            <dd><span class="dms-status is-active">In 
+Review</span></dd>\n            <dt>Workflow cycle</dt>\n            <dd>1</dd>\n            <dt>File</dt>\n           
+ <dd>WD-G3-3.0.pdf</dd>\n            <dt>Size</dt>\n            <dd>26\xc2\xa0bytes</dd>\n            
+<dt>SHA-256</dt>\n            <dd><code 
+class="dms-checksum">17d8b4508cdfdbfeba7a09ecb3d308bf18b76e8caae30c79ac28164bc07a969f</code></dd>\n            
+<dt>Uploaded by</dt>\n            <dd>author.qa</dd>\n            <dt>Uploaded</dt>\n            <dd>20 Dec 2026, 
+11:37</dd>\n          </dl>\n          \n            <p class="dms-form-hint mt-3">\n              <i class="bi 
+bi-journal-text me-1" aria-hidden="true"></i>Change 3.0\n            </p>\n          \n          \n            <a 
+class="btn btn-outline-secondary btn-sm mt-3"\n               href="/documents/1455/revisions/2704/download/">\n       
+       <i class="bi bi-download me-1" aria-hidden="true"></i>Download revision\n            </a>\n          \n        
+\n      </div>\n    </div>\n  </div>\n</div>\n\n<div class="card dms-card mb-4">\n  <div class="card-header 
+dms-card-header">\n    <div>\n      <h2 class="dms-card-title">Revision history</h2>\n      <p 
+class="dms-card-subtitle">\n        Every revision is preserved with its lifecycle status, workflow cycle,\n        
+file, checksum and uploader.\n      </p>\n    </div>\n    <span class="dms-chip"><i class="bi bi-layers"></i>3 
+revisions</span>\n  </div>\n  <div class="table-responsive">\n    <table class="table dms-table align-middle mb-0">\n  
+    <thead>\n        <tr>\n          <th scope="col" class="text-end">#</th>\n          <th scope="col">Label</th>\n   
+       <th scope="col">Revision status</th>\n          <th scope="col" class="text-end">Cycle</th>\n          <th 
+scope="col">File</th>\n          <th scope="col">Uploaded</th>\n          <th scope="col">Uploaded by</th>\n          
+<th scope="col">Change summary</th>\n          <th scope="col" class="text-end">Download</th>\n          <th 
+scope="col" class="text-end">Lifecycle actions</th>\n        </tr>\n      </thead>\n      <tbody>\n        \n          
+\n          <tr>\n            <td class="text-end dms-numeric">3</td>\n            <td>\n              <span 
+class="dms-tag">3.0</span>\n              <span class="dms-badge dms-badge-primary ms-1">Latest</span>\n            
+</td>\n            <td>\n              <span class="dms-status is-active">\n                In Review\n              
+</span>\n            </td>\n            <td class="text-end dms-numeric">1</td>\n            <td>\n              
+WD-G3-3.0.pdf\n              <div class="dms-table-sub">\n                26\xc2\xa0bytes \xc2\xb7 <code 
+title="17d8b4508cdfdbfeba7a09ecb3d308bf18b76e8caae30c79ac28164bc07a969f">17d8b4508cdfdbfeb\xe2\x80\xa6</code>\n        
+      </div>\n            </td>\n            <td>20 Dec 2026<div class="dms-table-sub">11:37</div></td>\n            
+<td>author.qa</td>\n            <td>Change 3.0</td>\n            <td class="text-end">\n              \n               
+ <a class="btn btn-sm btn-outline-secondary"\n                   href="/documents/1455/revisions/2704/download/">\n    
+              <i class="bi bi-download" aria-hidden="true"></i><span class="visually-hidden">Download 3.0</span>\n     
+           </a>\n              \n            </td>\n            <td class="text-end">\n              <div 
+class="dms-row-actions">\n                \n                \n                  <a class="btn btn-sm 
+btn-outline-secondary"\n                     href="/documents/1455/revisions/2704/withdraw-from-review/">\n            
+        Withdraw\n                  </a>\n                \n                \n              </div>\n            
+</td>\n          </tr>\n          \n        \n          \n          <tr>\n            <td class="text-end 
+dms-numeric">2</td>\n            <td>\n              <span class="dms-tag">2.0</span>\n              \n            
+</td>\n            <td>\n              <span class="dms-status is-active">\n                In Review\n              
+</span>\n            </td>\n            <td class="text-end dms-numeric">1</td>\n            <td>\n              
+WD-G3-2.0.pdf\n              <div class="dms-table-sub">\n                26\xc2\xa0bytes \xc2\xb7 <code 
+title="17d8b4508cdfdbfeba7a09ecb3d308bf18b76e8caae30c79ac28164bc07a969f">17d8b4508cdfdbfeb\xe2\x80\xa6</code>\n        
+      </div>\n            </td>\n            <td>20 Dec 2026<div class="dms-table-sub">11:37</div></td>\n            
+<td>author.qa</td>\n            <td>Change 2.0</td>\n            <td class="text-end">\n              \n               
+ <a class="btn btn-sm btn-outline-secondary"\n                   href="/documents/1455/revisions/2703/download/">\n    
+              <i class="bi bi-download" aria-hidden="true"></i><span class="visually-hidden">Download 2.0</span>\n     
+           </a>\n              \n            </td>\n            <td class="text-end">\n              <div 
+class="dms-row-actions">\n                \n                \n                  <a class="btn btn-sm 
+btn-outline-secondary"\n                     href="/documents/1455/revisions/2703/withdraw-from-review/">\n            
+        Withdraw\n                  </a>\n                \n                \n              </div>\n            
+</td>\n          </tr>\n          \n        \n          \n          <tr>\n            <td class="text-end 
+dms-numeric">1</td>\n            <td>\n              <span class="dms-tag">1.0</span>\n              \n            
+</td>\n            <td>\n              <span class="dms-status is-inactive">\n                Draft\n              
+</span>\n            </td>\n            <td class="text-end dms-numeric">0</td>\n            <td>\n              
+WD-G3-1.0.pdf\n              <div class="dms-table-sub">\n                15\xc2\xa0bytes \xc2\xb7 <code 
+title="916a3f0bc3a428e1a168f4408df82cd5bbb8b08c6d7ac55eff9dff29825134df">916a3f0bc3a428e1a\xe2\x80\xa6</code>\n        
+      </div>\n            </td>\n            <td>20 Dec 2026<div class="dms-table-sub">11:37</div></td>\n            
+<td>author.qa</td>\n            <td>Initial issue.</td>\n            <td class="text-end">\n              \n           
+     <a class="btn btn-sm btn-outline-secondary"\n                   
+href="/documents/1455/revisions/2702/download/">\n                  <i class="bi bi-download" 
+aria-hidden="true"></i><span class="visually-hidden">Download 1.0</span>\n                </a>\n              \n       
+     </td>\n            <td class="text-end">\n              <div class="dms-row-actions">\n                \n         
+         <a class="btn btn-sm btn-primary"\n                     
+href="/documents/1455/revisions/2702/submit-for-review/">\n                    Submit for review\n                  
+</a>\n                \n                \n                \n              </div>\n            </td>\n          </tr>\n 
+         \n        \n      </tbody>\n    </table>\n  </div>\n</div>\n\n\n  \n  <div class="card dms-card mb-4" 
+id="workflow-rev-2704">\n    <div class="card-header dms-card-header">\n      <div>\n        <h2 
+class="dms-card-title">Workflow and lifecycle \xc2\xb7 revision 3.0</h2>\n        <p class="dms-card-subtitle">\n      
+    Revision status and task status are separate: a revision can be In Review while review and approval tasks move 
+through their own states.\n        </p>\n      </div>\n      <div class="dms-page-meta">\n        <span 
+class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: In Review</span>\n        <span class="dms-chip"><i 
+class="bi bi-arrow-repeat"></i>Current cycle: 1</span>\n      </div>\n    </div>\n    <div class="card-body">\n      
+\n        <div class="dms-form-actions mb-3">\n          \n          \n            <a class="btn btn-sm 
+btn-outline-secondary"\n               href="/documents/1455/revisions/2704/withdraw-from-review/">\n              
+Withdraw from review\n            </a>\n          \n          \n          \n        </div>\n      \n\n      <h3 
+class="dms-card-title mb-2">Current cycle tasks (cycle 1)</h3>\n      \n        <div class="table-responsive mb-4">\n  
+        <table class="table dms-table align-middle mb-0">\n            <thead>\n              <tr>\n                
+<th scope="col">Task</th>\n                <th scope="col">Assignee</th>\n                <th scope="col">Task 
+status</th>\n                <th scope="col">Decision</th>\n                <th scope="col">Comments</th>\n            
+    <th scope="col">Assignment info</th>\n                <th scope="col" class="text-end">Actions</th>\n              
+</tr>\n            </thead>\n            <tbody>\n              \n                <tr>\n                  <td>\n       
+             Review\n                    <div class="dms-table-sub">Cycle 1</div>\n                  </td>\n           
+       <td>reviewer.qa</td>\n                  <td>\n                    <span class="dms-badge dms-badge-warn">\n     
+                 Pending\n                    </span>\n                  </td>\n                  <td>No 
+decision</td>\n                  <td>\xe2\x80\x94</td>\n                  <td>\n                    Assigned by 
+author.qa\n                    <div class="dms-table-sub">Assigned 20 Dec 2026, 11:37</div>\n                    \n    
+                \n                    \n                    \n                    \n                    \n             
+     </td>\n                  <td class="text-end">\n                    <div class="dms-row-actions">\n               
+       \n                      \n                        <a class="btn btn-sm btn-outline-secondary"\n                 
+          href="/documents/1455/tasks/2892/reassign/">\n                          Reassign\n                        
+</a>\n                      \n                    </div>\n                  </td>\n                </tr>\n             
+ \n            </tbody>\n          </table>\n        </div>\n      \n\n      \n\n      <h3 class="dms-card-title 
+mb-2">Lifecycle history</h3>\n      \n        <div class="table-responsive">\n          <table class="table dms-table 
+align-middle mb-0">\n            <thead>\n              <tr>\n                <th scope="col">Timestamp</th>\n         
+       <th scope="col">Action</th>\n                <th scope="col">Status transition</th>\n                <th 
+scope="col">Actor</th>\n                <th scope="col">Reason</th>\n              </tr>\n            </thead>\n       
+     <tbody>\n              \n                <tr>\n                  <td>20 Dec 2026, 11:37</td>\n                  
+<td>Submitted for review</td>\n                  <td>DRAFT \xe2\x86\x92 IN_REVIEW</td>\n                  
+<td>author.qa</td>\n                  <td>\xe2\x80\x94</td>\n                </tr>\n              \n            
+</tbody>\n          </table>\n        </div>\n      \n    </div>\n  </div>\n  \n\n  \n  <div class="card dms-card 
+mb-4" id="workflow-rev-2703">\n    <div class="card-header dms-card-header">\n      <div>\n        <h2 
+class="dms-card-title">Workflow and lifecycle \xc2\xb7 revision 2.0</h2>\n        <p class="dms-card-subtitle">\n      
+    Revision status and task status are separate: a revision can be In Review while review and approval tasks move 
+through their own states.\n        </p>\n      </div>\n      <div class="dms-page-meta">\n        <span 
+class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: In Review</span>\n        <span class="dms-chip"><i 
+class="bi bi-arrow-repeat"></i>Current cycle: 1</span>\n      </div>\n    </div>\n    <div class="card-body">\n      
+\n        <div class="dms-form-actions mb-3">\n          \n          \n            <a class="btn btn-sm 
+btn-outline-secondary"\n               href="/documents/1455/revisions/2703/withdraw-from-review/">\n              
+Withdraw from review\n            </a>\n          \n          \n          \n        </div>\n      \n\n      <h3 
+class="dms-card-title mb-2">Current cycle tasks (cycle 1)</h3>\n      \n        <div class="table-responsive mb-4">\n  
+        <table class="table dms-table align-middle mb-0">\n            <thead>\n              <tr>\n                
+<th scope="col">Task</th>\n                <th scope="col">Assignee</th>\n                <th scope="col">Task 
+status</th>\n                <th scope="col">Decision</th>\n                <th scope="col">Comments</th>\n            
+    <th scope="col">Assignment info</th>\n                <th scope="col" class="text-end">Actions</th>\n              
+</tr>\n            </thead>\n            <tbody>\n              \n                <tr>\n                  <td>\n       
+             Approval\n                    <div class="dms-table-sub">Cycle 1</div>\n                  </td>\n         
+         <td>approver.qa</td>\n                  <td>\n                    <span class="dms-badge 
+dms-badge-primary">\n                      Completed\n                    </span>\n                  </td>\n           
+       <td>Accept</td>\n                  <td>\xe2\x80\x94</td>\n                  <td>\n                    Assigned 
+by controller\n                    <div class="dms-table-sub">Assigned 20 Dec 2026, 11:37</div>\n                    
+\n                    \n                    \n                      <div class="dms-table-sub">Completed 20 Dec 2026, 
+11:37</div>\n                    \n                    \n                    \n                    \n                  
+    <div class="dms-table-sub">Acted by approver.qa</div>\n                    \n                  </td>\n             
+     <td class="text-end">\n                    <div class="dms-row-actions">\n                      \n                
+      \n                    </div>\n                  </td>\n                </tr>\n              \n                
+<tr>\n                  <td>\n                    Review\n                    <div class="dms-table-sub">Cycle 
+1</div>\n                  </td>\n                  <td>reviewer.qa</td>\n                  <td>\n                    
+<span class="dms-badge dms-badge-primary">\n                      Completed\n                    </span>\n             
+     </td>\n                  <td>Accept</td>\n                  <td>\xe2\x80\x94</td>\n                  <td>\n       
+             Assigned by author.qa\n                    <div class="dms-table-sub">Assigned 20 Dec 2026, 11:37</div>\n 
+                   \n                    \n                    \n                      <div 
+class="dms-table-sub">Completed 20 Dec 2026, 11:37</div>\n                    \n                    \n                 
+   \n                    \n                      <div class="dms-table-sub">Acted by reviewer.qa</div>\n               
+     \n                  </td>\n                  <td class="text-end">\n                    <div 
+class="dms-row-actions">\n                      \n                      \n                    </div>\n                 
+ </td>\n                </tr>\n              \n            </tbody>\n          </table>\n        </div>\n      \n\n    
+  \n\n      <h3 class="dms-card-title mb-2">Lifecycle history</h3>\n      \n        <div class="table-responsive">\n   
+       <table class="table dms-table align-middle mb-0">\n            <thead>\n              <tr>\n                <th 
+scope="col">Timestamp</th>\n                <th scope="col">Action</th>\n                <th scope="col">Status 
+transition</th>\n                <th scope="col">Actor</th>\n                <th scope="col">Reason</th>\n             
+ </tr>\n            </thead>\n            <tbody>\n              \n                <tr>\n                  <td>20 Dec 
+2026, 11:37</td>\n                  <td>Submitted for review</td>\n                  <td>DRAFT \xe2\x86\x92 
+IN_REVIEW</td>\n                  <td>author.qa</td>\n                  <td>\xe2\x80\x94</td>\n                </tr>\n 
+             \n            </tbody>\n          </table>\n        </div>\n      \n    </div>\n  </div>\n  \n\n  \n  
+<div class="card dms-card mb-4" id="workflow-rev-2702">\n    <div class="card-header dms-card-header">\n      <div>\n  
+      <h2 class="dms-card-title">Workflow and lifecycle \xc2\xb7 revision 1.0</h2>\n        <p 
+class="dms-card-subtitle">\n          Revision status and task status are separate: a revision can be In Review while 
+review and approval tasks move through their own states.\n        </p>\n      </div>\n      <div 
+class="dms-page-meta">\n        <span class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: Draft</span>\n  
+      <span class="dms-chip"><i class="bi bi-arrow-repeat"></i>Current cycle: 0</span>\n      </div>\n    </div>\n    
+<div class="card-body">\n      \n        <div class="dms-form-actions mb-3">\n          \n            <a class="btn 
+btn-sm btn-primary"\n               href="/documents/1455/revisions/2702/submit-for-review/">\n              Submit 
+for review\n            </a>\n          \n          \n          \n          \n        </div>\n      \n\n      <h3 
+class="dms-card-title mb-2">Current cycle tasks (cycle 0)</h3>\n      \n        <p class="dms-form-hint">No tasks have 
+been assigned in the current workflow cycle.</p>\n      \n\n      \n\n      <h3 class="dms-card-title mb-2">Lifecycle 
+history</h3>\n      \n        <p class="dms-form-hint">No lifecycle transitions recorded for this revision.</p>\n      
+\n    </div>\n  </div>\n  \n\n\n    </main>\n\n    <footer class="dms-footer">\n      <span>PharmaDMS \xc2\xb7 
+Pharmaceutical Document Management System</span>\n      <span class="dms-footer-meta">Internal use only \xc2\xb7 
+controller</span>\n    </footer>\n  </div>\n\n  <script 
+src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>\n  <script src="/static/js/app.js"></script>\n  
+\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_c2_unauthorized_user_sees_no_form_or_reason_input 
+(apps.documents.test_release_regression.ReleaseDetailUITests.test_c2_unauthorized_user_sees_no_form_or_reason_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\apps\documents\test_release_regression.py", line 644, in 
+test_c2_unauthorized_user_sees_no_form_or_reason_input
+    self.assertContains(
+    ~~~~~~~~~~~~~~~~~~~^
+        page, "Only authorized release managers can release revisions"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: False is not true : Couldn't find 'Only authorized release managers can release revisions' in the 
+following response
+b'<!doctype html>\n<html lang="en" data-bs-theme="light">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" 
+content="width=device-width, initial-scale=1">\n  <meta name="theme-color" content="#0b1a33">\n  <title>UI-C2 \xc2\xb7 
+PharmaDMS</title>\n  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 
+0 16 16\'%3E%3Crect width=\'16\' height=\'16\' rx=\'4\' fill=\'%230b1a33\'/%3E%3Cpath d=\'M5 11l6-6\' 
+stroke=\'%236ea8fe\' stroke-width=\'2\' stroke-linecap=\'round\'/%3E%3C/svg%3E">\n  <link rel="stylesheet" 
+href="/static/vendor/bootstrap/css/bootstrap.min.css">\n  <link rel="stylesheet" 
+href="/static/vendor/bootstrap-icons/bootstrap-icons.min.css">\n  <link rel="stylesheet" href="/static/css/app.css">\n 
+ \n</head>\n<body class="dms-body">\n  <a class="visually-hidden-focusable dms-skip-link" href="#main-content">Skip to 
+main content</a>\n\n  <aside class="dms-sidebar d-none d-lg-flex flex-column" aria-label="Primary">\n    \n<div 
+class="dms-brand">\n  <a class="dms-brand-link" href="/dashboard/">\n    <span class="dms-brand-mark" 
+aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>\n    <span class="dms-brand-text">\n      <span 
+class="dms-brand-name">PharmaDMS</span>\n      <span class="dms-brand-sub">Document Control</span>\n    </span>\n  
+</a>\n</div>\n\n<nav class="dms-nav" aria-label="Main navigation">\n  <p class="dms-nav-label">Workspace</p>\n\n  <a 
+class="dms-nav-link"\n     href="/dashboard/"\n     >\n    <i class="bi bi-grid-1x2" aria-hidden="true"></i>\n    
+<span>Dashboard</span>\n  </a>\n\n  <p class="dms-nav-label">Quality documents</p>\n\n  <a class="dms-nav-link 
+active"\n     href="/documents/"\n     aria-current="page">\n    <i class="bi bi-file-earmark-text" 
+aria-hidden="true"></i>\n    <span>Document Registry</span>\n  </a>\n\n  <a class="dms-nav-link"\n     
+href="/documents/tasks/reviews/"\n     >\n    <i class="bi bi-clipboard-check" aria-hidden="true"></i>\n    
+<span>Review tasks</span>\n  </a>\n\n  <a class="dms-nav-link"\n     href="/documents/tasks/approvals/"\n     >\n    
+<i class="bi bi-patch-check" aria-hidden="true"></i>\n    <span>Approval tasks</span>\n  </a>\n\n  \n</nav>\n\n<div 
+class="dms-sidebar-footer">\n  <span class="dms-sidebar-footer-title">Foundation build</span>\n  <span 
+class="dms-sidebar-footer-meta">v0.1.0 \xc2\xb7 Internal use only</span>\n</div>\n\n\n  </aside>\n\n  <div 
+class="offcanvas offcanvas-start dms-offcanvas" tabindex="-1" id="dmsMobileNav" aria-labelledby="dmsMobileNavLabel">\n 
+   <div class="offcanvas-header dms-offcanvas-header">\n      <span class="dms-offcanvas-title" 
+id="dmsMobileNavLabel">Navigation</span>\n      <button type="button" class="btn-close btn-close-white" 
+data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>\n    </div>\n    <div class="offcanvas-body d-flex 
+flex-column p-0">\n      \n<div class="dms-brand">\n  <a class="dms-brand-link" href="/dashboard/">\n    <span 
+class="dms-brand-mark" aria-hidden="true"><i class="bi bi-capsule-pill"></i></span>\n    <span 
+class="dms-brand-text">\n      <span class="dms-brand-name">PharmaDMS</span>\n      <span 
+class="dms-brand-sub">Document Control</span>\n    </span>\n  </a>\n</div>\n\n<nav class="dms-nav" aria-label="Main 
+navigation">\n  <p class="dms-nav-label">Workspace</p>\n\n  <a class="dms-nav-link"\n     href="/dashboard/"\n     >\n 
+   <i class="bi bi-grid-1x2" aria-hidden="true"></i>\n    <span>Dashboard</span>\n  </a>\n\n  <p 
+class="dms-nav-label">Quality documents</p>\n\n  <a class="dms-nav-link active"\n     href="/documents/"\n     
+aria-current="page">\n    <i class="bi bi-file-earmark-text" aria-hidden="true"></i>\n    <span>Document 
+Registry</span>\n  </a>\n\n  <a class="dms-nav-link"\n     href="/documents/tasks/reviews/"\n     >\n    <i class="bi 
+bi-clipboard-check" aria-hidden="true"></i>\n    <span>Review tasks</span>\n  </a>\n\n  <a class="dms-nav-link"\n     
+href="/documents/tasks/approvals/"\n     >\n    <i class="bi bi-patch-check" aria-hidden="true"></i>\n    
+<span>Approval tasks</span>\n  </a>\n\n  \n</nav>\n\n<div class="dms-sidebar-footer">\n  <span 
+class="dms-sidebar-footer-title">Foundation build</span>\n  <span class="dms-sidebar-footer-meta">v0.1.0 \xc2\xb7 
+Internal use only</span>\n</div>\n\n\n    </div>\n  </div>\n\n  <div class="dms-main">\n    <header 
+class="dms-topbar">\n      <button class="btn dms-icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas"\n       
+       data-bs-target="#dmsMobileNav" aria-controls="dmsMobileNav" aria-label="Open navigation">\n        <i class="bi 
+bi-list"></i>\n      </button>\n\n      <div class="dms-breadcrumb d-none d-md-flex align-items-center gap-2">\n       
+ <span class="dms-breadcrumb-root">Workspace</span>\n        <i class="bi bi-chevron-right"></i>\n        <span 
+class="dms-breadcrumb-current">Document Registry / UI-C2</span>\n      </div>\n\n      <div class="ms-auto d-flex 
+align-items-center gap-2">\n        <span class="dms-chip d-none d-xl-inline-flex">\n          <i class="bi 
+bi-calendar3"></i>Sun, 20 Dec 2026\n        </span>\n\n        <div class="dropdown">\n          <button class="btn 
+dms-user-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"\n                  aria-expanded="false">\n      
+      <span class="dms-avatar" aria-hidden="true">M</span>\n            <span class="dms-user-meta d-none d-sm-flex 
+flex-column text-start">\n              <span class="dms-user-name">member.qa</span>\n              <span 
+class="dms-user-role">Employee</span>\n            </span>\n          </button>\n          <ul class="dropdown-menu 
+dropdown-menu-end dms-user-menu">\n            <li class="px-3 py-2">\n              <div 
+class="dms-user-menu-name">member.qa</div>\n              <div class="dms-user-menu-meta">\n                Signed in 
+as <strong>member.qa</strong>\n              </div>\n              \n            </li>\n            <li><hr 
+class="dropdown-divider"></li>\n            \n            <li>\n              <form method="post" 
+action="/accounts/logout/">\n                <input type="hidden" name="csrfmiddlewaretoken" 
+value="ZaeSQpeFekX4TPciWWG7VUAKFmWpdikZYMD9CdW41EDx1XrHYziSZM1QPdOI6Rlc">\n                <button type="submit" 
+class="dropdown-item">\n                  <i class="bi bi-box-arrow-right me-2"></i>Sign out\n                
+</button>\n              </form>\n            </li>\n          </ul>\n        </div>\n      </div>\n    </header>\n\n  
+  <main id="main-content" class="dms-content">\n      \n\n      \n<div class="dms-page-head">\n  <div>\n    <p 
+class="dms-eyebrow">Document \xc2\xb7 SOP</p>\n    <h1 class="dms-page-title">UI-C2 \xe2\x80\x94 Release target 
+UI-C2</h1>\n    <p class="dms-page-subtitle">\n      Release regression document.\n    </p>\n  </div>\n  <div 
+class="dms-page-meta">\n    \n      <span class="dms-status is-active">Active</span>\n    \n    \n      <span 
+class="dms-chip"><i class="bi bi-bookmark-check"></i>Latest rev 2.0</span>\n    \n    \n      <a class="btn 
+btn-outline-secondary"\n         href="/documents/1467/revisions/2722/download/">\n        <i class="bi bi-download 
+me-1" aria-hidden="true"></i>Download latest\n      </a>\n    \n    \n    \n  </div>\n</div>\n\n\n\n\n\n<div 
+class="row g-3 g-xl-4 mb-4">\n  <div class="col-xl-7">\n    <div class="card dms-card h-100">\n      <div 
+class="card-header dms-card-header">\n        <div>\n          <h2 class="dms-card-title">Document metadata</h2>\n     
+     <p class="dms-card-subtitle">Permanent identity and ownership</p>\n        </div>\n      </div>\n      <div 
+class="card-body">\n        <dl class="dms-dl">\n          <dt>Document number</dt>\n          <dd><span 
+class="dms-tag">UI-C2</span></dd>\n          <dt>Category</dt>\n          <dd>SOP</dd>\n          <dt>Owning 
+department</dt>\n          <dd>Quality Assurance <span class="dms-table-sub">(QA)</span></dd>\n          <dt>Document 
+owner</dt>\n          <dd>author.qa</dd>\n          <dt>Created by</dt>\n          <dd>author.qa</dd>\n          
+<dt>Registered</dt>\n          <dd>20 Dec 2026, 11:38</dd>\n          <dt>Last updated</dt>\n          <dd>20 Dec 
+2026, 11:38</dd>\n          <dt>Revisions</dt>\n          <dd>2 records</dd>\n        </dl>\n      </div>\n    
+</div>\n  </div>\n\n  <div class="col-xl-5">\n    <div class="card dms-card h-100">\n      <div class="card-header 
+dms-card-header">\n        <div>\n          <h2 class="dms-card-title">Current revision</h2>\n          <p 
+class="dms-card-subtitle">The latest controlled file</p>\n        </div>\n        \n          <span class="dms-badge 
+dms-badge-primary">2.0</span>\n        \n      </div>\n      <div class="card-body">\n        \n          <dl 
+class="dms-dl dms-dl-tight">\n            <dt>Revision label</dt>\n            <dd>2.0</dd>\n            <dt>Revision 
+status</dt>\n            <dd><span class="dms-status is-active">In Review</span></dd>\n            <dt>Workflow 
+cycle</dt>\n            <dd>1</dd>\n            <dt>File</dt>\n            <dd>UI-C2-2.0.pdf</dd>\n            
+<dt>Size</dt>\n            <dd>26\xc2\xa0bytes</dd>\n            <dt>SHA-256</dt>\n            <dd><code 
+class="dms-checksum">17d8b4508cdfdbfeba7a09ecb3d308bf18b76e8caae30c79ac28164bc07a969f</code></dd>\n            
+<dt>Uploaded by</dt>\n            <dd>author.qa</dd>\n            <dt>Uploaded</dt>\n            <dd>20 Dec 2026, 
+11:38</dd>\n          </dl>\n          \n            <p class="dms-form-hint mt-3">\n              <i class="bi 
+bi-journal-text me-1" aria-hidden="true"></i>Change 2.0\n            </p>\n          \n          \n            <a 
+class="btn btn-outline-secondary btn-sm mt-3"\n               href="/documents/1467/revisions/2722/download/">\n       
+       <i class="bi bi-download me-1" aria-hidden="true"></i>Download revision\n            </a>\n          \n        
+\n      </div>\n    </div>\n  </div>\n</div>\n\n<div class="card dms-card mb-4">\n  <div class="card-header 
+dms-card-header">\n    <div>\n      <h2 class="dms-card-title">Revision history</h2>\n      <p 
+class="dms-card-subtitle">\n        Every revision is preserved with its lifecycle status, workflow cycle,\n        
+file, checksum and uploader.\n      </p>\n    </div>\n    <span class="dms-chip"><i class="bi bi-layers"></i>2 
+revisions</span>\n  </div>\n  <div class="table-responsive">\n    <table class="table dms-table align-middle mb-0">\n  
+    <thead>\n        <tr>\n          <th scope="col" class="text-end">#</th>\n          <th scope="col">Label</th>\n   
+       <th scope="col">Revision status</th>\n          <th scope="col" class="text-end">Cycle</th>\n          <th 
+scope="col">File</th>\n          <th scope="col">Uploaded</th>\n          <th scope="col">Uploaded by</th>\n          
+<th scope="col">Change summary</th>\n          <th scope="col" class="text-end">Download</th>\n          <th 
+scope="col" class="text-end">Lifecycle actions</th>\n        </tr>\n      </thead>\n      <tbody>\n        \n          
+\n          <tr>\n            <td class="text-end dms-numeric">2</td>\n            <td>\n              <span 
+class="dms-tag">2.0</span>\n              <span class="dms-badge dms-badge-primary ms-1">Latest</span>\n            
+</td>\n            <td>\n              <span class="dms-status is-active">\n                In Review\n              
+</span>\n            </td>\n            <td class="text-end dms-numeric">1</td>\n            <td>\n              
+UI-C2-2.0.pdf\n              <div class="dms-table-sub">\n                26\xc2\xa0bytes \xc2\xb7 <code 
+title="17d8b4508cdfdbfeba7a09ecb3d308bf18b76e8caae30c79ac28164bc07a969f">17d8b4508cdfdbfeb\xe2\x80\xa6</code>\n        
+      </div>\n            </td>\n            <td>20 Dec 2026<div class="dms-table-sub">11:38</div></td>\n            
+<td>author.qa</td>\n            <td>Change 2.0</td>\n            <td class="text-end">\n              \n               
+ <a class="btn btn-sm btn-outline-secondary"\n                   href="/documents/1467/revisions/2722/download/">\n    
+              <i class="bi bi-download" aria-hidden="true"></i><span class="visually-hidden">Download 2.0</span>\n     
+           </a>\n              \n            </td>\n            <td class="text-end">\n              <div 
+class="dms-row-actions">\n                \n                \n                \n                  <span 
+class="text-muted">\xe2\x80\x94</span>\n                \n              </div>\n            </td>\n          </tr>\n   
+       \n        \n          \n          <tr>\n            <td class="text-end dms-numeric">1</td>\n            <td>\n 
+             <span class="dms-tag">1.0</span>\n              \n            </td>\n            <td>\n              
+<span class="dms-status is-inactive">\n                Draft\n              </span>\n            </td>\n            
+<td class="text-end dms-numeric">0</td>\n            <td>\n              UI-C2-1.0.pdf\n              <div 
+class="dms-table-sub">\n                15\xc2\xa0bytes \xc2\xb7 <code 
+title="916a3f0bc3a428e1a168f4408df82cd5bbb8b08c6d7ac55eff9dff29825134df">916a3f0bc3a428e1a\xe2\x80\xa6</code>\n        
+      </div>\n            </td>\n            <td>20 Dec 2026<div class="dms-table-sub">11:38</div></td>\n            
+<td>author.qa</td>\n            <td>Initial issue.</td>\n            <td class="text-end">\n              \n           
+     <a class="btn btn-sm btn-outline-secondary"\n                   
+href="/documents/1467/revisions/2721/download/">\n                  <i class="bi bi-download" 
+aria-hidden="true"></i><span class="visually-hidden">Download 1.0</span>\n                </a>\n              \n       
+     </td>\n            <td class="text-end">\n              <div class="dms-row-actions">\n                \n         
+       \n                \n                  <span class="text-muted">\xe2\x80\x94</span>\n                \n          
+    </div>\n            </td>\n          </tr>\n          \n        \n      </tbody>\n    </table>\n  
+</div>\n</div>\n\n\n  \n  <div class="card dms-card mb-4" id="workflow-rev-2722">\n    <div class="card-header 
+dms-card-header">\n      <div>\n        <h2 class="dms-card-title">Workflow and lifecycle \xc2\xb7 revision 2.0</h2>\n 
+       <p class="dms-card-subtitle">\n          Revision status and task status are separate: a revision can be In 
+Review while review and approval tasks move through their own states.\n        </p>\n      </div>\n      <div 
+class="dms-page-meta">\n        <span class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: In 
+Review</span>\n        <span class="dms-chip"><i class="bi bi-arrow-repeat"></i>Current cycle: 1</span>\n      
+</div>\n    </div>\n    <div class="card-body">\n      \n\n      <h3 class="dms-card-title mb-2">Current cycle tasks 
+(cycle 1)</h3>\n      \n        <div class="table-responsive mb-4">\n          <table class="table dms-table 
+align-middle mb-0">\n            <thead>\n              <tr>\n                <th scope="col">Task</th>\n              
+  <th scope="col">Assignee</th>\n                <th scope="col">Task status</th>\n                <th 
+scope="col">Decision</th>\n                <th scope="col">Comments</th>\n                <th scope="col">Assignment 
+info</th>\n                <th scope="col" class="text-end">Actions</th>\n              </tr>\n            </thead>\n  
+          <tbody>\n              \n                <tr>\n                  <td>\n                    Approval\n        
+            <div class="dms-table-sub">Cycle 1</div>\n                  </td>\n                  
+<td>approver.qa</td>\n                  <td>\n                    <span class="dms-badge dms-badge-primary">\n         
+             Completed\n                    </span>\n                  </td>\n                  <td>Accept</td>\n      
+            <td>\xe2\x80\x94</td>\n                  <td>\n                    Assigned by controller\n                
+    <div class="dms-table-sub">Assigned 20 Dec 2026, 11:38</div>\n                    \n                    \n         
+           \n                      <div class="dms-table-sub">Completed 20 Dec 2026, 11:38</div>\n                    
+\n                    \n                    \n                    \n                      <div 
+class="dms-table-sub">Acted by approver.qa</div>\n                    \n                  </td>\n                  <td 
+class="text-end">\n                    <div class="dms-row-actions">\n                      \n                      \n 
+                   </div>\n                  </td>\n                </tr>\n              \n                <tr>\n      
+            <td>\n                    Review\n                    <div class="dms-table-sub">Cycle 1</div>\n           
+       </td>\n                  <td>reviewer.qa</td>\n                  <td>\n                    <span 
+class="dms-badge dms-badge-primary">\n                      Completed\n                    </span>\n                  
+</td>\n                  <td>Accept</td>\n                  <td>\xe2\x80\x94</td>\n                  <td>\n            
+        Assigned by author.qa\n                    <div class="dms-table-sub">Assigned 20 Dec 2026, 11:38</div>\n      
+              \n                    \n                    \n                      <div class="dms-table-sub">Completed 
+20 Dec 2026, 11:38</div>\n                    \n                    \n                    \n                    \n     
+                 <div class="dms-table-sub">Acted by reviewer.qa</div>\n                    \n                  
+</td>\n                  <td class="text-end">\n                    <div class="dms-row-actions">\n                    
+  \n                      \n                    </div>\n                  </td>\n                </tr>\n              
+\n            </tbody>\n          </table>\n        </div>\n      \n\n      \n\n      <h3 class="dms-card-title 
+mb-2">Lifecycle history</h3>\n      \n        <div class="table-responsive">\n          <table class="table dms-table 
+align-middle mb-0">\n            <thead>\n              <tr>\n                <th scope="col">Timestamp</th>\n         
+       <th scope="col">Action</th>\n                <th scope="col">Status transition</th>\n                <th 
+scope="col">Actor</th>\n                <th scope="col">Reason</th>\n              </tr>\n            </thead>\n       
+     <tbody>\n              \n                <tr>\n                  <td>20 Dec 2026, 11:38</td>\n                  
+<td>Submitted for review</td>\n                  <td>DRAFT \xe2\x86\x92 IN_REVIEW</td>\n                  
+<td>author.qa</td>\n                  <td>\xe2\x80\x94</td>\n                </tr>\n              \n            
+</tbody>\n          </table>\n        </div>\n      \n    </div>\n  </div>\n  \n\n  \n  <div class="card dms-card 
+mb-4" id="workflow-rev-2721">\n    <div class="card-header dms-card-header">\n      <div>\n        <h2 
+class="dms-card-title">Workflow and lifecycle \xc2\xb7 revision 1.0</h2>\n        <p class="dms-card-subtitle">\n      
+    Revision status and task status are separate: a revision can be In Review while review and approval tasks move 
+through their own states.\n        </p>\n      </div>\n      <div class="dms-page-meta">\n        <span 
+class="dms-chip"><i class="bi bi-hourglass"></i>Revision status: Draft</span>\n        <span class="dms-chip"><i 
+class="bi bi-arrow-repeat"></i>Current cycle: 0</span>\n      </div>\n    </div>\n    <div class="card-body">\n      
+\n\n      <h3 class="dms-card-title mb-2">Current cycle tasks (cycle 0)</h3>\n      \n        <p 
+class="dms-form-hint">No tasks have been assigned in the current workflow cycle.</p>\n      \n\n      \n\n      <h3 
+class="dms-card-title mb-2">Lifecycle history</h3>\n      \n        <p class="dms-form-hint">No lifecycle transitions 
+recorded for this revision.</p>\n      \n    </div>\n  </div>\n  \n\n\n    </main>\n\n    <footer 
+class="dms-footer">\n      <span>PharmaDMS \xc2\xb7 Pharmaceutical Document Management System</span>\n      <span 
+class="dms-footer-meta">Internal use only \xc2\xb7 member.qa</span>\n    </footer>\n  </div>\n\n  <script 
+src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>\n  <script src="/static/js/app.js"></script>\n  
+\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_b2_no_alternate_release_route_exists 
+(apps.documents.test_release_regression.ReleaseEndpointMatrixTests.test_b2_no_alternate_release_route_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\apps\documents\test_release_regression.py", line 301, in 
+test_b2_no_alternate_release_route_exists
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        release_routes,
+        ^^^^^^^^^^^^^^^
+        {"release_revision"},
+        ^^^^^^^^^^^^^^^^^^^^^
+        "The release POST endpoint must remain the single release route.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Items in the first set but not the second:
+'documents_documentrelease_add'
+'documents_documentrelease_delete'
+'documents_documentrelease_changelist'
+'documents_documentrelease_history'
+'documents_documentrelease_change' : The release POST endpoint must remain the single release route.
+
+======================================================================
+FAIL: test_b4_already_released_revision_rejected_without_second_event (apps.documents.test_release_regression.ReleaseEn
+dpointMatrixTests.test_b4_already_released_revision_rejected_without_second_event)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\apps\documents\test_release_regression.py", line 463, in 
+test_b4_already_released_revision_rejected_without_second_event
+    self.assertEqual(len(rendered), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_b4_revision_not_newer_than_effective_rejected 
+(apps.documents.test_release_regression.ReleaseEndpointMatrixTests.test_b4_revision_not_newer_than_effective_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\apps\documents\test_release_regression.py", line 492, in 
+test_b4_revision_not_newer_than_effective_rejected
+    self.assertEqual(len(rendered), 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 34 tests in 67.991s
+
+FAILED (failures=5)
+Preserving test database for alias 'default'...
+
+Found 34 test(s).
+System check identified no issues (0 silenced).
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Created role 'System Administrator': +56 permission(s), 56 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.

@@ -1,0 +1,30 @@
+Found 1 test(s).
+System check identified no issues (0 silenced).
+Created role 'System Administrator': +48 permission(s), 48 total
+Created role 'DMS Administrator': +10 permission(s), 10 total
+Created role 'Document Controller': +2 permission(s), 2 total
+Created role 'Department Head': +2 permission(s), 2 total
+Created role 'Document Author': +1 permission(s), 1 total
+Created role 'Document Reviewer': +1 permission(s), 1 total
+Created role 'Document Approver': +1 permission(s), 1 total
+Created role 'Read Only': +1 permission(s), 1 total
+Role provisioning complete: 8 roles ensured; existing grants were not removed.
+Using existing test database for alias 'default'...
+
+F
+======================================================================
+FAIL: test_withdrawal_requires_meaningful_reason (apps.documents.tests.LifecycleTests.test_withdrawal_requires_meaningful_reason)
+Withdrawal without a reason is rejected.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Local Disk D\Document Management System\apps\documents\tests.py", line 1298, in test_withdrawal_requires_meaningful_reason
+    self.assertEqual(response.status_code, 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 != 400
+
+----------------------------------------------------------------------
+Ran 1 test in 6.579s
+
+FAILED (failures=1)
+Preserving test database for alias 'default'...
+

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Departments{% endblock %}
+{% block breadcrumb %}Departments{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Administration</p>
+    <h1 class="dms-page-title">Departments</h1>
+    <p class="dms-page-subtitle">
+      Organisational units and the employees assigned to them.
+    </p>
+  </div>
+  <div class="dms-page-meta">
+    <span class="dms-chip"><i class="bi bi-collection"></i>{{ total_count }} total</span>
+    <span class="dms-chip"><i class="bi bi-check-circle"></i>{{ active_count }} active</span>
+    {% if can_add %}
+      <a class="btn btn-primary" href="{% url 'departments:create' %}">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New department
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card dms-card">
+  <div class="card-header dms-card-header dms-toolbar">
+    <form method="get" class="dms-filter-form" role="search">
+      <div class="dms-search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" value="{{ search_term }}" class="form-control"
+               placeholder="Search name, code or description" aria-label="Search departments">
+      </div>
+      <select name="status" class="form-select dms-filter-select" aria-label="Filter by status">
+        {% for value, label in status_choices %}
+          <option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-outline-secondary" type="submit">Filter</button>
+      {% if search_term or status != "all" %}
+        <a class="btn btn-link" href="{% url 'departments:list' %}">Clear</a>
+      {% endif %}
+    </form>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table dms-table align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">Department</th>
+          <th scope="col">Code</th>
+          <th scope="col" class="text-end">Employees</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for department in departments %}
+          <tr>
+            <td>
+              <a class="dms-table-link" href="{{ department.get_absolute_url }}">{{ department.name }}</a>
+              <div class="dms-table-sub">{{ department.description|truncatechars:80|default:"No description" }}</div>
+            </td>
+            <td><span class="dms-tag">{{ department.code }}</span></td>
+            <td class="text-end dms-numeric">{{ department.employee_count }}</td>
+            <td>
+              {% if department.is_active %}
+                <span class="dms-status is-active">Active</span>
+              {% else %}
+                <span class="dms-status is-inactive">Inactive</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="{{ department.get_absolute_url }}">View</a>
+              {% if perms.departments.change_department %}
+                <a class="btn btn-sm btn-outline-secondary" href="{% url 'departments:update' department.pk %}">Edit</a>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5">
+              <div class="dms-empty dms-empty-sm">
+                <span class="dms-empty-icon" aria-hidden="true"><i class="bi bi-diagram-3"></i></span>
+                <p class="dms-empty-title">No departments found</p>
+                <p class="dms-empty-text">
+                  {% if search_term or status != "all" %}
+                    No department matches the current filters.
+                  {% else %}
+                    Create the first department to start assigning employees.
+                  {% endif %}
+                </p>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if is_paginated %}
+    <div class="card-body py-3">{% include "partials/pagination.html" %}</div>
+  {% endif %}
+</div>
+{% endblock %}

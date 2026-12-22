@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{% if form_mode == "create" %}New user{% else %}Edit user{% endif %}{% endblock %}
+{% block breadcrumb %}Users / {% if form_mode == "create" %}New{% else %}Edit{% endif %}{% endblock %}
+
+{% block content %}
+<div class="dms-page-head">
+  <div>
+    <p class="dms-eyebrow">Administration</p>
+    <h1 class="dms-page-title">{% if form_mode == "create" %}New user{% else %}Edit {{ form.instance.get_full_name|default:form.instance.username }}{% endif %}</h1>
+    <p class="dms-page-subtitle">
+      Accounts are created by administrators; there is no public registration.
+    </p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-xl-8">
+    <div class="card dms-card">
+      <div class="card-body">
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger" role="alert">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          {% for field in form %}
+            <div class="mb-3">
+              {% if field.field.widget.input_type == "checkbox" %}
+                <div class="form-check">
+                  {{ field }}
+                  <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                </div>
+              {% elif field.name == "groups" %}
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+              {% else %}
+                <label class="form-label" for="{{ field.id_for_label }}">
+                  {{ field.label }}{% if field.field.required %} <span class="dms-required">*</span>{% endif %}
+                </label>
+                {{ field }}
+              {% endif %}
+              {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+              {% for error in field.errors %}<div class="dms-field-error">{{ error }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="dms-form-actions">
+            <button type="submit" class="btn btn-primary">
+              {% if form_mode == "create" %}Create user{% else %}Save changes{% endif %}
+            </button>
+            <a class="btn btn-outline-secondary"
+               href="{% if form_mode == 'edit' %}{% url 'accounts:user_detail' form.instance.pk %}{% else %}{% url 'accounts:user_list' %}{% endif %}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if form_mode == "edit" %}
+      <p class="dms-form-hint">
+        <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+        Passwords are not editable here. Use Django's password reset or administration
+        tools so the password is always stored as a secure hash.
+      </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
